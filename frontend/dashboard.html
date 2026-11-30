@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ResumeIQ | Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* BASIC SETTINGS */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F4FAF7;
+            color: #10261F;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        /* MAIN LAYOUT */
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 258px;
+            height: 100vh;
+            padding: 26px 16px;
+
+            display: flex;
+            flex-direction: column;
+
+            position: sticky;
+            top: 0;
+
+            flex-shrink: 0;
+            overflow-y: auto;
+
+            color: white;
+
+            background:
+                radial-gradient(circle at 10% 100%, rgba(95, 201, 160, 0.30), transparent 55%),
+                linear-gradient(170deg, #06382E, #0A5A44);
+
+            transition: transform 0.3s ease;
+        }
+
+        .brand {
+            font-family: 'Manrope', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+            margin: 0 10px 22px;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: #8FDDBB;
+        }
+
+
+        /* CREATE RESUME BUTTON */
+
+        .create-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+
+            background: #8FDDBB;
+            color: #06382E;
+
+            font-size: 14px;
+            font-weight: 700;
+
+            padding: 14px;
+            border-radius: 11px;
+            margin-bottom: 10px;
+
+            transition: 0.2s;
+        }
+
+        .create-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+
+        /* SIDEBAR NAVIGATION */
+
+        .nav-title {
+            font-size: 11px;
+            color: #9EC4B2;
+            margin: 20px 12px 8px;
+            letter-spacing: 1.2px;
+            font-weight: 600;
+        }
+
+        .nav a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+
+            color: white;
+
+            padding: 12px 14px;
+            min-height: 44px;
+
+            border-radius: 10px;
+            margin-bottom: 4px;
+
+            font-size: 14px;
+            font-weight: 500;
+
+            transition: 0.2s;
+        }
+
+        .nav a:hover {
+            background: rgba(255, 255, 255, 0.10);
+        }
+
+        .nav a.active {
+            background: #059669;
+            font-weight: 600;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+
+        /* ICONS */
+
+        .i {
+            width: 20px;
+            height: 20px;
+
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+
+            flex-shrink: 0;
+        }
+
+
+        /* MAIN CONTENT */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 26px 34px;
+        }
+
+
+        /* TOP NAVIGATION */
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 15px;
+            margin-bottom: 26px;
+        }
+
+        .top-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .topbar h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 24px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+
+        /* SEARCH */
+
+        .search {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search .i {
+            position: absolute;
+            left: 13px;
+
+            color: #557066;
+
+            width: 18px;
+            height: 18px;
+        }
+
+        .search-box {
+            width: 250px;
+
+            padding: 11px 14px 11px 40px;
+
+            border: 1px solid #DCEFE6;
+            border-radius: 10px;
+
+            background: white;
+            outline: none;
+
+            font-size: 14px;
+        }
+
+        .search-box:focus {
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+        }
+
+
+        /* NOTIFICATION BUTTON */
+
+        .icon-button {
+            position: relative;
+
+            width: 44px;
+            height: 44px;
+
+            border: 1px solid #DCEFE6;
+            border-radius: 10px;
+
+            background: white;
+            color: #065F46;
+
+            cursor: pointer;
+
+            display: grid;
+            place-items: center;
+
+            transition: 0.2s;
+        }
+
+        .icon-button:hover {
+            background: #E6F7F0;
+        }
+
+        .icon-button::after {
+            content: "";
+
+            position: absolute;
+            top: 10px;
+            right: 11px;
+
+            width: 8px;
+            height: 8px;
+
+            border-radius: 50%;
+            background: #34C38F;
+
+            border: 2px solid white;
+        }
+
+
+        /* USER PROFILE */
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            background: white;
+            border: 1px solid #DCEFE6;
+
+            padding: 5px 14px 5px 6px;
+
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .avatar {
+            width: 34px;
+            height: 34px;
+
+            background: linear-gradient(135deg, #8FDDBB, #059669);
+            color: white;
+
+            border-radius: 50%;
+
+            display: grid;
+            place-items: center;
+
+            font-weight: 700;
+        }
+
+
+        /* MOBILE MENU BUTTON */
+
+        .menu-toggle {
+            display: none;
+
+            background: #06382E;
+            color: white;
+
+            border: none;
+
+            width: 44px;
+            height: 44px;
+
+            border-radius: 10px;
+
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+
+        /* WELCOME SECTION */
+
+        .welcome {
+            position: relative;
+            overflow: hidden;
+
+            background: linear-gradient(120deg, #065F46, #059669);
+            color: white;
+
+            padding: 34px;
+            border-radius: 20px;
+
+            margin-bottom: 26px;
+
+            box-shadow: 0 10px 30px rgba(6, 95, 70, 0.08);
+        }
+
+        .welcome::after {
+            content: "";
+
+            position: absolute;
+            right: -70px;
+            top: -70px;
+
+            width: 260px;
+            height: 260px;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.10);
+        }
+
+        .welcome h1 {
+            position: relative;
+            z-index: 1;
+
+            font-family: 'Manrope', sans-serif;
+            font-size: 30px;
+
+            margin-bottom: 10px;
+            line-height: 1.25;
+        }
+
+        .welcome p {
+            position: relative;
+            z-index: 1;
+
+            color: #D7F5E7;
+
+            line-height: 1.7;
+            font-size: 15px;
+
+            max-width: 560px;
+        }
+
+        .welcome-tag {
+            position: relative;
+            z-index: 1;
+
+            display: inline-block;
+
+            margin-top: 14px;
+
+            background: rgba(255, 255, 255, 0.16);
+
+            padding: 7px 13px;
+            border-radius: 20px;
+
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+
+        /* WELCOME BUTTONS */
+
+        .welcome-actions {
+            display: flex;
+            gap: 12px;
+
+            margin-top: 22px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            min-height: 46px;
+
+            padding: 12px 22px;
+
+            border-radius: 10px;
+
+            font-size: 14px;
+            font-weight: 700;
+
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-light {
+            background: white;
+            color: #065F46;
+        }
+
+        .btn-light:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+        }
+
+        .btn-ghost {
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            color: white;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .btn-green {
+            background: #059669;
+            color: white;
+        }
+
+        .btn-green:hover {
+            background: #065F46;
+        }
+
+
+        /* SECTION HEADINGS */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin: 30px 0 16px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+        }
+
+        .section-heading a {
+            color: #059669;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .section-heading a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* CAREER OVERVIEW CARDS */
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .overview-card {
+            background: white;
+
+            padding: 22px;
+            border-radius: 16px;
+
+            border: 1px solid #DCEFE6;
+
+            box-shadow: 0 10px 30px rgba(6, 95, 70, 0.08);
+
+            transition: 0.2s;
+        }
+
+        .overview-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 16px;
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+
+            background: #E6F7F0;
+            color: #065F46;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 12px;
+        }
+
+        .card-label {
+            color: #557066;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .card-value {
+            font-family: 'Manrope', sans-serif;
+
+            font-size: 26px;
+            font-weight: 800;
+
+            margin-bottom: 6px;
+
+            color: #065F46;
+        }
+
+        .card-note {
+            font-size: 13px;
+            color: #557066;
+        }
+
+
+        /* RESUME SECTION */
+
+        .panel {
+            background: white;
+
+            padding: 24px;
+            border-radius: 16px;
+
+            border: 1px solid #DCEFE6;
+
+            box-shadow: 0 10px 30px rgba(6, 95, 70, 0.08);
+        }
+
+        .panel h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        .resume-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 18px;
+        }
+
+        .drop-tile {
+            min-height: 190px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            text-align: center;
+
+            padding: 20px;
+
+            border: 2px dashed #A6DBC3;
+            border-radius: 14px;
+
+            background: #F4FAF7;
+            color: #557066;
+
+            transition: 0.2s;
+        }
+
+        .drop-tile:hover {
+            border-color: #059669;
+            background: #E6F7F0;
+        }
+
+        .drop-tile .i {
+            width: 34px;
+            height: 34px;
+            color: #059669;
+        }
+
+        .drop-tile strong {
+            color: #10261F;
+            font-size: 15px;
+        }
+
+        .drop-tile small {
+            font-size: 13px;
+        }
+
+
+        /* RECENT ACTIVITY AND QUICK ACTIONS */
+
+        .lower-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+        }
+
+        .activity {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+
+            padding: 14px 0;
+
+            border-bottom: 1px solid #DCEFE6;
+        }
+
+        .activity:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 42px;
+            height: 42px;
+
+            background: #E6F7F0;
+            color: #065F46;
+
+            border-radius: 11px;
+
+            display: grid;
+            place-items: center;
+
+            flex-shrink: 0;
+        }
+
+        .activity-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .activity-info h4 {
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .activity-info p {
+            color: #557066;
+            font-size: 12.5px;
+        }
+
+        .status {
+            font-size: 12px;
+            font-weight: 600;
+
+            color: #065F46;
+            background: #E6F7F0;
+
+            padding: 7px 14px;
+            border-radius: 20px;
+
+            transition: 0.2s;
+        }
+
+        .status:hover {
+            background: #059669;
+            color: white;
+        }
+
+
+        /* QUICK ACTION BUTTONS */
+
+        .quick-action {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 10px;
+
+            border: 1px solid #DCEFE6;
+            border-radius: 12px;
+
+            padding: 14px;
+            min-height: 50px;
+
+            margin-bottom: 12px;
+
+            font-size: 14px;
+            font-weight: 500;
+
+            transition: 0.2s;
+        }
+
+        .quick-action:last-child {
+            margin-bottom: 0;
+        }
+
+        .quick-action:hover {
+            border-color: #059669;
+            background: #F4FAF7;
+            transform: translateX(3px);
+        }
+
+        .quick-action span:first-child {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .quick-action span:first-child .i {
+            color: #059669;
+        }
+
+        .quick-action .i:last-child {
+            color: #059669;
+            width: 18px;
+            height: 18px;
+        }
+
+
+        /* RECOMMENDATION SECTION */
+
+        .recommendation {
+            margin-top: 20px;
+
+            background: linear-gradient(120deg, #D9F3E6, #F3FBF7);
+
+            border: 1px solid #DCEFE6;
+            border-radius: 16px;
+
+            padding: 24px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .recommendation h3 {
+            font-family: 'Manrope', sans-serif;
+            color: #065F46;
+
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .recommendation p {
+            font-size: 14px;
+            color: #557066;
+
+            line-height: 1.7;
+            max-width: 560px;
+        }
+
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+
+            padding: 28px 0 10px;
+
+            font-size: 13px;
+            color: #7A9288;
+        }
+
+
+        /* MOBILE BACKGROUND OVERLAY */
+
+        .overlay {
+            display: none;
+        }
+
+
+        /* TABLET RESPONSIVE DESIGN */
+
+        @media (max-width: 1050px) {
+
+            .sidebar {
+                width: 226px;
+            }
+
+            .main {
+                padding: 24px;
+            }
+
+            .overview-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .lower-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                width: 180px;
+            }
+
+        }
+
+
+        /* MOBILE RESPONSIVE DESIGN */
+
+        @media (max-width: 700px) {
+
+            .sidebar {
+                position: fixed;
+
+                top: 0;
+                left: 0;
+                bottom: 0;
+
+                height: 100vh;
+                width: 276px;
+
+                z-index: 1001;
+
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .overlay.show {
+                display: block;
+
+                position: fixed;
+                inset: 0;
+
+                background: rgba(0, 0, 0, 0.45);
+
+                z-index: 1000;
+            }
+
+            .main {
+                width: 100%;
+                padding: 16px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .topbar {
+                margin-bottom: 20px;
+            }
+
+            .topbar h2 {
+                font-size: 20px;
+            }
+
+            .search {
+                display: none;
+            }
+
+            .profile-name {
+                display: none;
+            }
+
+            .profile {
+                padding: 5px;
+            }
+
+            .top-actions {
+                gap: 8px;
+            }
+
+            .welcome {
+                padding: 24px 20px;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+
+            .welcome p {
+                font-size: 14px;
+            }
+
+            .welcome-actions .btn {
+                flex: 1 1 100%;
+            }
+
+            .overview-grid {
+                grid-template-columns: 1fr;
+                gap: 13px;
+            }
+
+            .overview-card {
+                padding: 19px;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            .resume-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .drop-tile {
+                min-height: 150px;
+            }
+
+            .recommendation {
+                padding: 20px;
+            }
+
+            .recommendation .btn {
+                width: 100%;
+            }
+
+        }
+
+
+        /* SMALL MOBILE SCREENS */
+
+        @media (max-width: 380px) {
+
+            .main {
+                padding: 12px;
+            }
+
+            .welcome h1 {
+                font-size: 20px;
+            }
+
+            .topbar h2 {
+                font-size: 18px;
+            }
+
+            .card-value {
+                font-size: 22px;
+            }
+
+            .activity {
+                flex-wrap: wrap;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ICONS -->
+
+<svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+
+    <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>
+    </symbol>
+
+    <symbol id="i-doc" viewBox="0 0 24 24">
+        <path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5"/>
+    </symbol>
+
+    <symbol id="i-chart" viewBox="0 0 24 24">
+        <path d="M5 20v-7M12 20V5M19 20v-10"/>
+    </symbol>
+
+    <symbol id="i-job" viewBox="0 0 24 24">
+        <path d="M3 8h18v12H3zM8 8V5h8v3"/>
+    </symbol>
+
+    <symbol id="i-target" viewBox="0 0 24 24">
+        <path d="M12 3a9 9 0 100 18 9 9 0 000-18zm0 5a4 4 0 100 8 4 4 0 000-8z"/>
+    </symbol>
+
+    <symbol id="i-mic" viewBox="0 0 24 24">
+        <path d="M12 3a3 3 0 013 3v5a3 3 0 01-6 0V6a3 3 0 013-3zM5 11a7 7 0 0014 0M12 18v3"/>
+    </symbol>
+
+    <symbol id="i-spark" viewBox="0 0 24 24">
+        <path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>
+    </symbol>
+
+    <symbol id="i-user" viewBox="0 0 24 24">
+        <path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0"/>
+    </symbol>
+
+    <symbol id="i-settings" viewBox="0 0 24 24">
+        <path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M6 15v4"/>
+    </symbol>
+
+    <symbol id="i-logout" viewBox="0 0 24 24">
+        <path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>
+    </symbol>
+
+    <symbol id="i-bell" viewBox="0 0 24 24">
+        <path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4"/>
+    </symbol>
+
+    <symbol id="i-search" viewBox="0 0 24 24">
+        <path d="M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5"/>
+    </symbol>
+
+    <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14"/>
+    </symbol>
+
+    <symbol id="i-upload" viewBox="0 0 24 24">
+        <path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>
+    </symbol>
+
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6"/>
+    </symbol>
+
+</svg>
+
+
+<!-- MOBILE OVERLAY -->
+
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+
+<!-- MAIN LAYOUT -->
+
+<div class="layout">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            Resume<span>IQ</span>
+        </div>
+
+
+        <a href="resume_builder.html" class="create-btn">
+            <svg class="i">
+                <use href="#i-plus"></use>
+            </svg>
+
+            Create New Resume
+        </a>
+
+
+        <div class="nav-title">
+            WORKSPACE
+        </div>
+
+
+        <nav class="nav">
+
+            <a href="dashboard.html" class="active">
+                <svg class="i"><use href="#i-home"></use></svg>
+                Dashboard
+            </a>
+
+            <a href="resume_builder.html">
+                <svg class="i"><use href="#i-doc"></use></svg>
+                Resume Builder
+            </a>
+
+            <a href="resume_analyzer.html">
+                <svg class="i"><use href="#i-chart"></use></svg>
+                Resume Analyzer
+            </a>
+
+            <a href="job_recommendations.html">
+                <svg class="i"><use href="#i-job"></use></svg>
+                Job Recommendations
+            </a>
+
+            <a href="skill_gap.html">
+                <svg class="i"><use href="#i-target"></use></svg>
+                Skill Gap Analysis
+            </a>
+
+            <a href="interview.html">
+                <svg class="i"><use href="#i-mic"></use></svg>
+                Interview Preparation
+            </a>
+
+            <a href="ai_assistant.html">
+                <svg class="i"><use href="#i-spark"></use></svg>
+                AI Career Assistant
+            </a>
+
+        </nav>
+
+
+        <div class="nav-title">
+            ACCOUNT
+        </div>
+
+
+        <nav class="nav sidebar-bottom">
+
+            <a href="profile.html">
+                <svg class="i"><use href="#i-user"></use></svg>
+                My Profile
+            </a>
+
+            <a href="settings.html">
+                <svg class="i"><use href="#i-settings"></use></svg>
+                Settings
+            </a>
+
+            <a href="#" onclick="logout(); return false;">
+                <svg class="i"><use href="#i-logout"></use></svg>
+                Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+
+        <!-- TOP NAVIGATION -->
+
+        <header class="topbar">
+
+            <div class="top-left">
+
+                <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Open menu">
+                    ☰
+                </button>
+
+                <h2>Dashboard</h2>
+
+            </div>
+
+
+            <div class="top-actions">
+
+                <div class="search">
+
+                    <svg class="i">
+                        <use href="#i-search"></use>
+                    </svg>
+
+                    <input
+                        type="search"
+                        class="search-box"
+                        placeholder="Search here..."
+                        aria-label="Search"
+                    >
+
+                </div>
+
+
+                <button class="icon-button" aria-label="Notifications">
+
+                    <svg class="i">
+                        <use href="#i-bell"></use>
+                    </svg>
+
+                </button>
+
+
+                <div class="profile">
+
+                    <div class="avatar" id="userAvatar">
+                        U
+                    </div>
+
+                    <span class="profile-name" id="profileName">
+                        User
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- WELCOME SECTION -->
+
+        <section class="welcome">
+
+            <h1>
+                Welcome, <span id="userName">User</span>!
+            </h1>
+
+            <p>
+                Your career journey starts here. Manage your resume,
+                discover opportunities and prepare for your future.
+            </p>
+
+            <div class="welcome-tag">
+                ✦ Your career development workspace
+            </div>
+
+
+            <div class="welcome-actions">
+
+                <a href="resume_builder.html" class="btn btn-light">
+                    Create My Resume
+
+                    <svg class="i">
+                        <use href="#i-arrow"></use>
+                    </svg>
+                </a>
+
+                <a href="resume_analyzer.html" class="btn btn-ghost">
+                    Analyze a Resume
+                </a>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- CAREER OVERVIEW -->
+
+        <div class="section-heading">
+            <h2>Career Overview</h2>
+        </div>
+
+
+        <section class="overview-grid">
+
+
+            <div class="overview-card">
+
+                <div class="card-top">
+
+                    <span class="card-label">
+                        My Resumes
+                    </span>
+
+                    <div class="card-icon">
+                        <svg class="i"><use href="#i-doc"></use></svg>
+                    </div>
+
+                </div>
+
+                <div class="card-value">
+                    0
+                </div>
+
+                <div class="card-note">
+                    Resumes created
+                </div>
+
+            </div>
+
+
+
+            <div class="overview-card">
+
+                <div class="card-top">
+
+                    <span class="card-label">
+                        Resume Analysis
+                    </span>
+
+                    <div class="card-icon">
+                        <svg class="i"><use href="#i-chart"></use></svg>
+                    </div>
+
+                </div>
+
+                <div class="card-value">
+                    --
+                </div>
+
+                <div class="card-note">
+                    Your latest resume score
+                </div>
+
+            </div>
+
+
+
+            <div class="overview-card">
+
+                <div class="card-top">
+
+                    <span class="card-label">
+                        Career Progress
+                    </span>
+
+                    <div class="card-icon">
+                        <svg class="i"><use href="#i-target"></use></svg>
+                    </div>
+
+                </div>
+
+                <div class="card-value">
+                    Getting Started
+                </div>
+
+                <div class="card-note">
+                    Complete your first career activity
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- RESUMES SECTION -->
+
+        <div class="section-heading">
+
+            <h2>Resumes</h2>
+
+            <a href="resume_builder.html">
+                Open Resume Builder
+            </a>
+
+        </div>
+
+
+        <section class="panel">
+
+            <div class="resume-grid">
+
+
+                <a href="resume_builder.html" class="drop-tile">
+
+                    <svg class="i">
+                        <use href="#i-plus"></use>
+                    </svg>
+
+                    <strong>
+                        Click to create new resume
+                    </strong>
+
+                    <small>
+                        Start with a structured template
+                    </small>
+
+                </a>
+
+
+
+                <a href="resume_analyzer.html" class="drop-tile">
+
+                    <svg class="i">
+                        <use href="#i-upload"></use>
+                    </svg>
+
+                    <strong>
+                        Upload an existing resume
+                    </strong>
+
+                    <small>
+                        Get AI analysis and suggestions
+                    </small>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- WORKSPACE OVERVIEW -->
+
+        <div class="section-heading">
+            <h2>Workspace Overview</h2>
+        </div>
+
+
+        <section class="lower-grid">
+
+
+            <!-- RECENT ACTIVITY -->
+
+            <div class="panel">
+
+                <h3>Recent Activity</h3>
+
+
+                <div class="activity">
+
+                    <div class="activity-icon">
+                        <svg class="i"><use href="#i-doc"></use></svg>
+                    </div>
+
+                    <div class="activity-info">
+
+                        <h4>Resume Builder</h4>
+
+                        <p>
+                            Create your first professional resume.
+                        </p>
+
+                    </div>
+
+                    <a href="resume_builder.html" class="status">
+                        Start
+                    </a>
+
+                </div>
+
+
+
+                <div class="activity">
+
+                    <div class="activity-icon">
+                        <svg class="i"><use href="#i-chart"></use></svg>
+                    </div>
+
+                    <div class="activity-info">
+
+                        <h4>Resume Analyzer</h4>
+
+                        <p>
+                            Upload your resume for AI analysis.
+                        </p>
+
+                    </div>
+
+                    <a href="resume_analyzer.html" class="status">
+                        Start
+                    </a>
+
+                </div>
+
+
+
+                <div class="activity">
+
+                    <div class="activity-icon">
+                        <svg class="i"><use href="#i-target"></use></svg>
+                    </div>
+
+                    <div class="activity-info">
+
+                        <h4>Career Development</h4>
+
+                        <p>
+                            Explore your career opportunities.
+                        </p>
+
+                    </div>
+
+                    <a href="job_recommendations.html" class="status">
+                        Start
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- QUICK ACTIONS -->
+
+            <div class="panel">
+
+                <h3>Quick Actions</h3>
+
+
+                <a href="resume_builder.html" class="quick-action">
+
+                    <span>
+                        <svg class="i"><use href="#i-plus"></use></svg>
+                        Create New Resume
+                    </span>
+
+                    <svg class="i"><use href="#i-arrow"></use></svg>
+
+                </a>
+
+
+
+                <a href="resume_analyzer.html" class="quick-action">
+
+                    <span>
+                        <svg class="i"><use href="#i-upload"></use></svg>
+                        Upload Resume
+                    </span>
+
+                    <svg class="i"><use href="#i-arrow"></use></svg>
+
+                </a>
+
+
+
+                <a href="job_recommendations.html" class="quick-action">
+
+                    <span>
+                        <svg class="i"><use href="#i-job"></use></svg>
+                        Explore Jobs
+                    </span>
+
+                    <svg class="i"><use href="#i-arrow"></use></svg>
+
+                </a>
+
+
+
+                <a href="ai_assistant.html" class="quick-action">
+
+                    <span>
+                        <svg class="i"><use href="#i-spark"></use></svg>
+                        Ask AI Assistant
+                    </span>
+
+                    <svg class="i"><use href="#i-arrow"></use></svg>
+
+                </a>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- RECOMMENDATION SECTION -->
+
+        <section class="recommendation">
+
+            <div>
+
+                <h3>
+                    ✦ Recommended Next Step
+                </h3>
+
+                <p>
+                    Start by creating your professional resume.
+                    Then analyse it to understand your strengths,
+                    missing skills and career opportunities.
+                </p>
+
+            </div>
+
+
+            <a href="resume_builder.html" class="btn btn-green">
+                Create My Resume →
+            </a>
+
+        </section>
+
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            © 2026 ResumeIQ. Build • Analyze • Grow
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+
+<script>
+
+
+// BACKEND API URL
+
+const API_URL = "http://127.0.0.1:5000/api/auth";
+
+
+// CHECK LOGIN
+
+async function checkLogin() {
+
+    try {
+
+        // Get logged-in user details from backend
+
+        const response = await fetch(`${API_URL}/me`, {
+
+            method: "GET",
+
+            credentials: "include"
+
+        });
+
+
+        // If user is not logged in, open login page
+
+        if (!response.ok) {
+
+            window.location.href = "login.html";
+
+            return;
+
+        }
+
+
+        // Get user information
+
+        const user = await response.json();
+
+        const name = user.full_name || "User";
+
+
+        // Display user's actual name
+
+        document.getElementById("userName").textContent = name;
+
+        document.getElementById("profileName").textContent = name;
+
+
+        // Display first letter of user's name
+
+        document.getElementById("userAvatar").textContent =
+            name.charAt(0).toUpperCase();
+
+
+    } catch (error) {
+
+        console.error("Authentication error:", error);
+
+        alert("Cannot connect to the backend server.");
+
+    }
+
+}
+
+
+
+// LOGOUT
+
+async function logout() {
+
+    try {
+
+        // Send logout request to backend
+
+        await fetch(`${API_URL}/logout`, {
+
+            method: "POST",
+
+            credentials: "include"
+
+        });
+
+
+        // Open login page after logout
+
+        window.location.href = "login.html";
+
+
+    } catch (error) {
+
+        console.error("Logout error:", error);
+
+        alert("Unable to logout. Please try again.");
+
+    }
+
+}
+
+
+
+// OPEN AND CLOSE MOBILE SIDEBAR
+
+function toggleSidebar() {
+
+    document.getElementById("sidebar").classList.toggle("open");
+
+    document.getElementById("overlay").classList.toggle("show");
+
+}
+
+
+
+// CLOSE SIDEBAR
+
+function closeSidebar() {
+
+    document.getElementById("sidebar").classList.remove("open");
+
+    document.getElementById("overlay").classList.remove("show");
+
+}
+
+
+
+// CHECK LOGIN WHEN PAGE OPENS
+
+checkLogin();
+
+
+</script>
+
+
+</body>
+</html>

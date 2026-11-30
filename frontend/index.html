@@ -1,0 +1,2700 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="ResumeIQ is an AI-powered career development platform for resume building, job matching, skill gap analysis and interview preparation.">
+
+<title>ResumeIQ | Build. Analyze. Grow.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+:root {
+    --brand: #059669;
+    --brand-dark: #065F46;
+    --navy: #06382E;
+    --tint: #E6F7F0;
+    --soft: #F3FBF7;
+    --border: #DCEFE6;
+    --text: #10261F;
+    --muted: #557066;
+    --white: #FFFFFF;
+    --shadow: 0 20px 55px rgba(6,95,70,0.12);
+    --heading: 'Manrope', sans-serif;
+    --body: 'DM Sans', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: var(--body);
+    color: var(--text);
+    background: white;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.container {
+    width: min(1160px, 92%);
+    margin: auto;
+}
+
+:focus-visible {
+    outline: 3px solid #6FD1AA;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   2. BUTTONS
+========================================= */
+
+.primary-btn,
+.secondary-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.primary-btn {
+    background: var(--brand);
+    color: white;
+    border: 1px solid var(--brand);
+}
+
+.primary-btn:hover {
+    background: var(--brand-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(5,150,105,0.22);
+}
+
+.secondary-btn {
+    background: white;
+    color: var(--brand-dark);
+    border: 1px solid #BFE3D2;
+}
+
+.secondary-btn:hover {
+    background: var(--soft);
+    border-color: var(--brand);
+}
+
+
+/* =========================================
+   3. NAVIGATION BAR
+========================================= */
+
+.navbar {
+    height: 76px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,0.97);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+}
+
+.nav-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+/* Logo */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+    font-family: var(--heading);
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--brand-dark);
+}
+
+.logo img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.logo-mark {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    background: var(--brand);
+    color: white;
+    border-radius: 12px;
+    font-weight: 800;
+}
+
+.logo-name span {
+    color: #5FC9A0;
+}
+
+/* Navigation links */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    list-style: none;
+    flex: 1;
+    min-width: 0;
+}
+
+.nav-links li {
+    position: relative;
+}
+
+.nav-links a,
+.menu-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 11px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    color: #3F5A4F;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.nav-links a:hover,
+.menu-btn:hover {
+    color: var(--brand);
+    background: var(--soft);
+}
+
+/* Product arrow */
+
+.caret {
+    font-size: 10px;
+    transition: transform 0.2s;
+}
+
+.has-menu.open .caret {
+    transform: rotate(180deg);
+}
+
+/* Product dropdown */
+
+.mega {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    left: -130px;
+    width: min(680px, 90vw);
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 25px;
+    padding: 23px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.has-menu.open .mega {
+    display: grid;
+}
+
+.mega h5 {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 7px;
+    padding-left: 10px;
+}
+
+.mega a {
+    display: block;
+    padding: 10px;
+    border-radius: 9px;
+    white-space: normal;
+}
+
+.mega a:hover {
+    background: var(--soft);
+}
+
+.mega strong {
+    display: block;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.mega small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Navbar actions */
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.login-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 12px;
+    min-height: 44px;
+    color: var(--brand-dark);
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.nav-actions .primary-btn {
+    padding: 11px 17px;
+    min-height: 44px;
+}
+
+/* Mobile menu button */
+
+.menu-toggle {
+    display: none;
+    width: 43px;
+    height: 43px;
+    border: none;
+    border-radius: 10px;
+    background: var(--tint);
+    color: var(--brand-dark);
+    font-size: 23px;
+}
+
+
+/* =========================================
+   4. HERO SECTION
+========================================= */
+
+.hero {
+    padding: 75px 0 85px;
+    background:
+        radial-gradient(ellipse at 85% 10%, #D9F3E6 0, transparent 55%),
+        white;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 45px;
+}
+
+.hero h1 {
+    font-family: var(--heading);
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.14;
+    letter-spacing: -1.7px;
+    color: var(--navy);
+}
+
+.hero h1 mark {
+    background: #FFF1CC;
+    color: inherit;
+    padding: 0 5px;
+    border-radius: 6px;
+}
+
+.hero-description {
+    margin-top: 20px;
+    max-width: 530px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 28px;
+}
+
+.hero-buttons .primary-btn,
+.hero-buttons .secondary-btn {
+    padding: 14px 23px;
+    font-size: 15px;
+}
+
+.hero-note {
+    margin-top: 20px;
+    color: #6A8479;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   5. RESUME ILLUSTRATION
+========================================= */
+
+.resume-visual {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    margin-left: auto;
+    padding: 22px;
+}
+
+.resume-sheet {
+    position: relative;
+    z-index: 1;
+    padding: 27px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 25px 70px rgba(6,95,70,0.15);
+}
+
+.sheet-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.avatar {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#8FDDBB,#059669);
+}
+
+.sheet-lines {
+    flex: 1;
+    display: grid;
+    gap: 9px;
+}
+
+.bar {
+    height: 9px;
+    border-radius: 9px;
+    background: #DDEFE6;
+}
+
+.bar.dark {
+    background: #A6DBC3;
+}
+
+.sheet-sec {
+    padding-top: 18px;
+}
+
+.sheet-sec h4 {
+    font-size: 13px;
+    color: var(--brand-dark);
+    margin-bottom: 10px;
+}
+
+.sheet-sec .bar {
+    margin-bottom: 9px;
+}
+
+.chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.chip {
+    height: 24px;
+    border-radius: 20px;
+    background: var(--tint);
+    border: 1px solid #BFE3D2;
+}
+
+.sheet-badge {
+    position: absolute;
+    top: -12px;
+    right: 18px;
+    background: var(--brand);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.float-tag {
+    position: absolute;
+    z-index: 2;
+    background: white;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    border-radius: 12px;
+    padding: 10px 14px;
+    color: var(--brand-dark);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.float-a {
+    top: 42px;
+    right: 0;
+}
+
+.float-b {
+    bottom: 24px;
+    left: 0;
+}
+
+
+/* =========================================
+   6. COMMON SECTIONS
+========================================= */
+
+.section {
+    padding: 80px 0;
+}
+
+.section-heading {
+    max-width: 690px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.section-label {
+    color: var(--brand);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.section-heading h2 {
+    font-family: var(--heading);
+    font-size: clamp(27px,4vw,38px);
+    line-height: 1.25;
+    color: var(--navy);
+    letter-spacing: -0.8px;
+}
+
+.section-heading p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+
+/* =========================================
+   7. FEATURE SHOWCASE
+========================================= */
+
+.showcase {
+    display: grid;
+    grid-template-columns: 245px 1fr;
+    min-height: 410px;
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.side {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 12px;
+    background: var(--navy);
+}
+
+.side-brand {
+    padding: 7px 10px 15px;
+    color: white;
+    font-family: var(--heading);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 43px;
+    padding: 11px;
+    text-align: left;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #C3E6D7;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.tab:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+.tab[aria-selected="true"] {
+    background: rgba(255,255,255,0.15);
+    color: white;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 32px;
+    background: linear-gradient(160deg,#F3FBF7,white 65%);
+}
+
+.panel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.panel-icon {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: var(--tint);
+    font-size: 26px;
+}
+
+.badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: var(--tint);
+    color: #047857;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.panel h3 {
+    font-family: var(--heading);
+    font-size: 25px;
+    color: var(--navy);
+}
+
+.panel p {
+    max-width: 550px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.skeleton {
+    display: grid;
+    gap: 10px;
+    margin-top: 5px;
+    padding: 18px;
+    background: white;
+    border: 1px dashed #B3DDCB;
+    border-radius: 14px;
+}
+
+.skel {
+    height: 9px;
+    border-radius: 9px;
+    background: #DDEFE6;
+}
+
+.skel:nth-child(1) {
+    width: 60%;
+    background: #A6DBC3;
+}
+
+.skel:nth-child(2) {
+    width: 90%;
+}
+
+.skel:nth-child(3) {
+    width: 75%;
+}
+
+.skel:nth-child(4) {
+    width: 45%;
+}
+
+.panel .primary-btn {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+
+/* =========================================
+   8. QUICK ACCESS CARDS
+========================================= */
+
+.quick {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+    margin-top: 28px;
+}
+
+.tile {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: white;
+    transition: 0.2s;
+}
+
+.tile:hover {
+    border-color: #A6DBC3;
+    box-shadow: var(--shadow);
+    transform: translateY(-3px);
+}
+
+.tile .ico {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: var(--tint);
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.tile strong {
+    display: block;
+    font-size: 14px;
+}
+
+.tile small {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   9. HOW IT WORKS
+========================================= */
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.step-card {
+    padding: 22px;
+    text-align: center;
+}
+
+.step-number {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 16px;
+    border-radius: 17px;
+    background: var(--brand);
+    color: white;
+    font-family: var(--heading);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.step-card h3 {
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.step-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   10. WHY RESUMEIQ
+========================================= */
+
+.why {
+    background: var(--navy);
+    color: white;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.why .section-label {
+    color: #8FDDBB;
+}
+
+.why h2 {
+    font-family: var(--heading);
+    font-size: clamp(28px,4vw,38px);
+    line-height: 1.25;
+}
+
+.why-content > p {
+    margin-top: 15px;
+    color: #C3E6D7;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.why-list {
+    list-style: none;
+    margin: 20px 0 25px;
+}
+
+.why-list li {
+    display: flex;
+    gap: 11px;
+    margin: 12px 0;
+    color: #E0F4EA;
+    font-size: 14px;
+}
+
+.check {
+    color: #86D9B5;
+    font-weight: 800;
+}
+
+.roadmap {
+    padding: 26px;
+    border-radius: 17px;
+    background: white;
+    color: var(--text);
+}
+
+.roadmap h3 {
+    margin-bottom: 12px;
+    font-size: 17px;
+}
+
+.roadmap-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.roadmap-item:last-child {
+    border: none;
+}
+
+.roadmap-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: var(--tint);
+    border-radius: 10px;
+}
+
+.roadmap-item h4 {
+    font-size: 14px;
+}
+
+.roadmap-item p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   11. CAREER JOURNEY
+========================================= */
+
+.journey-wrap {
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.journey {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 14px;
+    position: relative;
+}
+
+.journey::before {
+    content: "";
+    position: absolute;
+    top: 27px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: repeating-linear-gradient(90deg,#A6DBC3 0 8px,transparent 8px 16px);
+}
+
+.stage {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.stage-dot {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 12px;
+    border: 2px solid #A6DBC3;
+    border-radius: 50%;
+    background: var(--tint);
+    font-size: 22px;
+}
+
+.stage:first-child .stage-dot {
+    background: var(--brand);
+    border-color: var(--brand);
+}
+
+.stage h4 {
+    font-size: 14px;
+}
+
+.stage p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.journey-note {
+    margin-top: 22px;
+    text-align: center;
+    color: #6A8479;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   12. CAREER READINESS REPORT
+========================================= */
+
+.readiness-section {
+    background: var(--soft);
+}
+
+.readiness-card {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 30px;
+    align-items: center;
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.readiness-card h3 {
+    font-family: var(--heading);
+    color: var(--navy);
+    font-size: 25px;
+}
+
+.readiness-card p {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.readiness-list {
+    display: grid;
+    gap: 13px;
+}
+
+.readiness-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--soft);
+}
+
+.readiness-item span {
+    font-size: 21px;
+}
+
+.readiness-item strong {
+    display: block;
+    font-size: 13px;
+}
+
+.readiness-item small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   13. CALL TO ACTION
+========================================= */
+
+.cta-section {
+    padding: 80px 0;
+    background: white;
+}
+
+.cta-box {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+}
+
+.cta-box h2 {
+    font-family: var(--heading);
+    color: var(--navy);
+    font-size: clamp(28px,4vw,41px);
+    line-height: 1.25;
+}
+
+.cta-box p {
+    max-width: 560px;
+    margin: 14px auto 25px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+
+/* =========================================
+   14. FOOTER
+========================================= */
+
+footer {
+    padding: 55px 0 22px;
+    background: var(--navy);
+    color: white;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 45px;
+    padding-bottom: 35px;
+}
+
+.footer-brand p {
+    max-width: 340px;
+    margin-top: 15px;
+    color: #B5D6C7;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.footer-column h4 {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.footer-column a {
+    display: block;
+    padding: 7px 0;
+    color: #B5D6C7;
+    font-size: 13px;
+}
+
+.footer-column a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #1E5A4B;
+    color: #9EC4B2;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   15. TABLET AND SMALL LAPTOP
+========================================= */
+
+@media (max-width: 1050px) {
+
+    .nav-links a,
+    .menu-btn {
+        padding-left: 7px;
+        padding-right: 7px;
+        font-size: 13px;
+    }
+
+    .nav-inner {
+        gap: 9px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .nav-actions {
+        gap: 4px;
+    }
+
+    .nav-actions .primary-btn {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================
+   16. MOBILE AND TABLET NAVIGATION
+========================================= */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        height: 70px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
+        padding: 10px 5% 20px;
+        background: white;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a,
+    .menu-btn {
+        width: 100%;
+        justify-content: space-between;
+        padding: 14px 4px;
+        font-size: 15px;
+        border-bottom: 1px solid var(--border);
+        border-radius: 0;
+    }
+
+    .mega {
+        position: static;
+        width: 100%;
+        grid-template-columns: 1fr;
+        padding: 8px 0 8px 10px;
+        border: none;
+        box-shadow: none;
+    }
+
+    .login-btn {
+        display: none;
+    }
+
+    .hero {
+        padding: 50px 0 60px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 42px;
+    }
+
+    .resume-visual {
+        margin: auto;
+    }
+
+    .showcase {
+        grid-template-columns: 1fr;
+    }
+
+    .side {
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 10px;
+    }
+
+    .side-brand {
+        display: none;
+    }
+
+    .tab {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .panel {
+        padding: 25px;
+    }
+
+    .why-grid {
+        gap: 30px;
+    }
+
+    .journey {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .journey::before {
+        display: none;
+    }
+
+    .stage {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        text-align: left;
+    }
+
+    .stage-dot {
+        margin: 0;
+        flex-shrink: 0;
+    }
+}
+
+
+/* =========================================
+   17. MOBILE LAYOUT
+========================================= */
+
+@media (max-width: 650px) {
+
+    .section {
+        padding: 62px 0;
+    }
+
+    .quick {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .readiness-card {
+        grid-template-columns: 1fr;
+        padding: 23px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+
+/* =========================================
+   18. SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 480px) {
+
+    .container {
+        width: 91%;
+    }
+
+    .logo {
+        font-size: 20px;
+        gap: 7px;
+    }
+
+    .logo img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .nav-actions .primary-btn {
+        padding: 9px 11px;
+        font-size: 12px;
+        min-height: 40px;
+    }
+
+    .menu-toggle {
+        width: 40px;
+        height: 40px;
+    }
+
+    .nav-actions {
+        gap: 7px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons a {
+        width: 100%;
+    }
+
+    .resume-visual {
+        padding: 20px 5px;
+    }
+
+    .resume-sheet {
+        padding: 20px;
+    }
+
+    .quick {
+        grid-template-columns: 1fr;
+    }
+
+    .journey-wrap {
+        padding: 20px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
+
+
+/* =========================================
+   19. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     NAVIGATION BAR
+========================================= -->
+
+<header class="navbar">
+
+    <div class="container nav-inner">
+
+        <a href="index.html" class="logo">
+
+            <img src="assets/logo.jpeg"
+                 alt="ResumeIQ Logo"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+
+            <span class="logo-mark" style="display:none;">R</span>
+
+            <span class="logo-name">Resume<span>IQ</span></span>
+
+        </a>
+
+
+        <ul class="nav-links" id="navLinks">
+
+            <li>
+                <a href="#home">Home</a>
+            </li>
+
+
+            <li class="has-menu" id="productMenu">
+
+                <button class="menu-btn"
+                        type="button"
+                        id="productBtn"
+                        aria-expanded="false"
+                        aria-controls="productMega">
+
+                    Product
+                    <span class="caret">▼</span>
+
+                </button>
+
+
+                <div class="mega" id="productMega">
+
+
+                    <div>
+
+                        <h5>RESUME TOOLS</h5>
+
+                        <a href="resume_builder.html">
+                            <strong>AI Resume Builder</strong>
+                            <small>Create professional resumes</small>
+                        </a>
+
+                        <a href="resume_analyzer.html">
+                            <strong>Resume Analyzer</strong>
+                            <small>Analyse and improve your resume</small>
+                        </a>
+
+                        <a href="skill_gap.html">
+                            <strong>Skill Gap Analysis</strong>
+                            <small>Identify missing skills</small>
+                        </a>
+
+                        <a href="job_recommendations.html">
+                            <strong>Intelligent Job Matching</strong>
+                            <small>Discover suitable job roles</small>
+                        </a>
+
+                        <a href="learning_roadmap.html">
+                            <strong>Learning Roadmap</strong>
+                            <small>Plan your skill development</small>
+                        </a>
+
+                    </div>
+
+
+                    <div>
+
+                        <h5>CAREER TOOLS</h5>
+
+                        <a href="interview.html">
+                            <strong>Interview Preparation</strong>
+                            <small>Prepare for interview rounds</small>
+                        </a>
+
+                        <a href="mock_interview.html">
+                            <strong>AI Mock Interview</strong>
+                            <small>Practise with AI feedback</small>
+                        </a>
+
+                        <a href="ai_assistant.html">
+                            <strong>AI Career Assistant</strong>
+                            <small>Get career guidance</small>
+                        </a>
+
+                        <a href="career_report.html">
+                            <strong>Career Readiness Report</strong>
+                            <small>View your career progress</small>
+                        </a>
+
+                        <a href="job_tracker.html">
+                            <strong>Job Application Tracker</strong>
+                            <small>Track your applications</small>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </li>
+
+
+            <li>
+                <a href="#features">Features</a>
+            </li>
+
+            <li>
+                <a href="#how-it-works">How It Works</a>
+            </li>
+
+            <li>
+                <a href="#about">About</a>
+            </li>
+
+        </ul>
+
+
+        <div class="nav-actions">
+
+            <a href="login.html" class="login-btn">
+                Log In
+            </a>
+
+            <a href="signup.html" class="primary-btn">
+                Get Started →
+            </a>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="navLinks">
+                ☰
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================
+     HERO SECTION
+========================================= -->
+
+<section class="hero" id="home">
+
+    <div class="container hero-grid">
+
+
+        <div class="hero-content">
+
+            <h1>
+                Your career journey starts with a
+                <mark>better resume</mark>
+            </h1>
+
+
+            <p class="hero-description">
+                Build professional resumes, discover your strengths,
+                identify skill gaps and prepare for your dream career
+                with intelligent AI-powered guidance.
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <a href="signup.html" class="primary-btn">
+                    Start Your Journey →
+                </a>
+
+                <a href="#features" class="secondary-btn">
+                    Explore Features ↓
+                </a>
+
+            </div>
+
+
+            <p class="hero-note">
+                Build • Analyze • Grow — one platform for resumes,
+                career analysis and interview preparation.
+            </p>
+
+        </div>
+
+
+
+        <div class="resume-visual"
+             role="img"
+             aria-label="Resume document illustration">
+
+            <span class="float-tag float-a">
+                ✦ AI Suggestions
+            </span>
+
+
+            <div class="resume-sheet">
+
+                <span class="sheet-badge">
+                    Resume Preview
+                </span>
+
+
+                <div class="sheet-top">
+
+                    <div class="avatar"></div>
+
+                    <div class="sheet-lines">
+
+                        <div class="bar dark" style="width:62%"></div>
+                        <div class="bar" style="width:40%"></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="sheet-sec">
+
+                    <h4>Summary</h4>
+
+                    <div class="bar"></div>
+                    <div class="bar" style="width:88%"></div>
+                    <div class="bar" style="width:70%"></div>
+
+                </div>
+
+
+                <div class="sheet-sec">
+
+                    <h4>Experience</h4>
+
+                    <div class="bar dark" style="width:48%"></div>
+                    <div class="bar"></div>
+                    <div class="bar" style="width:92%"></div>
+                    <div class="bar" style="width:76%"></div>
+
+                </div>
+
+
+                <div class="sheet-sec">
+
+                    <h4>Skills</h4>
+
+                    <div class="chips">
+                        <span class="chip" style="width:64px"></span>
+                        <span class="chip" style="width:84px"></span>
+                        <span class="chip" style="width:56px"></span>
+                        <span class="chip" style="width:72px"></span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <span class="float-tag float-b">
+                ✓ ATS-friendly layout
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     FEATURES SECTION
+========================================= -->
+
+<section class="section" id="features">
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+            <div class="section-label">
+                EXPLORE RESUMEIQ
+            </div>
+
+            <h2>
+                Everything You Need to Build Your Career
+            </h2>
+
+            <p>
+                Explore intelligent tools designed to support every
+                stage of your career journey.
+            </p>
+
+        </div>
+
+
+
+        <div class="showcase">
+
+
+            <!-- Feature tabs -->
+
+            <div class="side" role="tablist" aria-label="ResumeIQ features">
+
+                <div class="side-brand">ResumeIQ</div>
+
+
+                <button class="tab"
+                        role="tab"
+                        aria-selected="true"
+                        data-icon="📄"
+                        data-title="AI Resume Builder"
+                        data-href="resume_builder.html"
+                        data-cta="Open Resume Builder"
+                        data-desc="Create professional resumes using structured sections, smart suggestions and modern resume templates.">
+
+                    📄 Resume Builder
+
+                </button>
+
+
+                <button class="tab"
+                        role="tab"
+                        aria-selected="false"
+                        data-icon="✦"
+                        data-title="Resume Analyzer"
+                        data-href="resume_analyzer.html"
+                        data-cta="Open Resume Analyzer"
+                        data-desc="Analyse resume content, identify strengths and weaknesses, and receive AI-powered improvement suggestions.">
+
+                    ✦ Resume Analyzer
+
+                </button>
+
+
+                <button class="tab"
+                        role="tab"
+                        aria-selected="false"
+                        data-icon="🎯"
+                        data-title="Intelligent Job Matching"
+                        data-href="job_recommendations.html"
+                        data-cta="Find Job Matches"
+                        data-desc="Discover job roles based on your extracted skills, qualifications and experience.">
+
+                    🎯 Job Matching
+
+                </button>
+
+
+                <button class="tab"
+                        role="tab"
+                        aria-selected="false"
+                        data-icon="📊"
+                        data-title="Skill Gap Analysis"
+                        data-href="skill_gap.html"
+                        data-cta="Explore Skill Gaps"
+                        data-desc="Compare your current skills with job requirements and identify the skills you need to improve.">
+
+                    📊 Skill Gap Analysis
+
+                </button>
+
+
+                <button class="tab"
+                        role="tab"
+                        aria-selected="false"
+                        data-icon="📚"
+                        data-title="Personalized Learning Roadmap"
+                        data-href="learning_roadmap.html"
+                        data-cta="View Learning Roadmap"
+                        data-desc="Get a structured learning plan based on your career goals and missing skills.">
+
+                    📚 Learning Roadmap
+
+                </button>
+
+
+                <button class="tab"
+                        role="tab"
+                        aria-selected="false"
+                        data-icon="🎤"
+                        data-title="Interview Preparation"
+                        data-href="interview.html"
+                        data-cta="Prepare for Interviews"
+                        data-desc="Explore interview rounds and practise relevant questions for your selected job role.">
+
+                    🎤 Interview Preparation
+
+                </button>
+
+
+                <button class="tab"
+                        role="tab"
+                        aria-selected="false"
+                        data-icon="🤖"
+                        data-title="AI Mock Interview"
+                        data-href="mock_interview.html"
+                        data-cta="Start Mock Interview"
+                        data-desc="Practise role-specific interview questions and receive feedback on your answers.">
+
+                    🤖 AI Mock Interview
+
+                </button>
+
+
+                <button class="tab"
+                        role="tab"
+                        aria-selected="false"
+                        data-icon="💬"
+                        data-title="AI Career Assistant"
+                        data-href="ai_assistant.html"
+                        data-cta="Meet Your Assistant"
+                        data-desc="Get AI-powered guidance for resumes, career planning, skills and interview preparation.">
+
+                    💬 AI Career Assistant
+
+                </button>
+
+
+                <button class="tab"
+                        role="tab"
+                        aria-selected="false"
+                        data-icon="📈"
+                        data-title="Career Readiness Report"
+                        data-href="career_report.html"
+                        data-cta="View Career Report"
+                        data-desc="Understand your resume quality, job compatibility, skill coverage and recommended next steps in one report.">
+
+                    📈 Career Readiness
+
+                </button>
+
+
+                <button class="tab"
+                        role="tab"
+                        aria-selected="false"
+                        data-icon="📋"
+                        data-title="Job Application Tracker"
+                        data-href="job_tracker.html"
+                        data-cta="Track Applications"
+                        data-desc="Organize your job applications and monitor their progress in one place.">
+
+                    📋 Job Tracker
+
+                </button>
+
+            </div>
+
+
+
+            <!-- Feature preview -->
+
+            <div class="panel">
+
+                <div class="panel-top">
+
+                    <div class="panel-icon" id="panelIcon">
+                        📄
+                    </div>
+
+                    <span class="badge">
+                        AI-POWERED TOOLS
+                    </span>
+
+                </div>
+
+
+                <h3 id="panelTitle">
+                    AI Resume Builder
+                </h3>
+
+
+                <p id="panelDesc">
+                    Create professional resumes using structured sections,
+                    smart suggestions and modern resume templates.
+                </p>
+
+
+                <div class="skeleton">
+
+                    <div class="skel"></div>
+                    <div class="skel"></div>
+                    <div class="skel"></div>
+                    <div class="skel"></div>
+
+                </div>
+
+
+                <a href="resume_builder.html"
+                   class="primary-btn"
+                   id="panelLink">
+
+                    Open Resume Builder →
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Quick access cards -->
+
+        <div class="quick">
+
+
+            <a href="resume_builder.html" class="tile">
+                <span class="ico">📄</span>
+                <span>
+                    <strong>AI Resume Builder</strong>
+                    <small>Create resumes with professional templates.</small>
+                </span>
+            </a>
+
+
+            <a href="resume_analyzer.html" class="tile">
+                <span class="ico">✦</span>
+                <span>
+                    <strong>Resume Analyzer</strong>
+                    <small>Analyse and improve resume quality.</small>
+                </span>
+            </a>
+
+
+            <a href="job_recommendations.html" class="tile">
+                <span class="ico">🎯</span>
+                <span>
+                    <strong>Intelligent Job Matching</strong>
+                    <small>Discover suitable career opportunities.</small>
+                </span>
+            </a>
+
+
+            <a href="skill_gap.html" class="tile">
+                <span class="ico">📊</span>
+                <span>
+                    <strong>Skill Gap Analysis</strong>
+                    <small>Find skills you need to improve.</small>
+                </span>
+            </a>
+
+
+            <a href="learning_roadmap.html" class="tile">
+                <span class="ico">📚</span>
+                <span>
+                    <strong>Learning Roadmap</strong>
+                    <small>Follow your personalized learning plan.</small>
+                </span>
+            </a>
+
+
+            <a href="interview.html" class="tile">
+                <span class="ico">🎤</span>
+                <span>
+                    <strong>Interview Preparation</strong>
+                    <small>Prepare for different interview rounds.</small>
+                </span>
+            </a>
+
+
+            <a href="mock_interview.html" class="tile">
+                <span class="ico">🤖</span>
+                <span>
+                    <strong>AI Mock Interview</strong>
+                    <small>Practise and improve your answers.</small>
+                </span>
+            </a>
+
+
+            <a href="ai_assistant.html" class="tile">
+                <span class="ico">💬</span>
+                <span>
+                    <strong>AI Career Assistant</strong>
+                    <small>Get career-related AI guidance.</small>
+                </span>
+            </a>
+
+
+            <a href="career_report.html" class="tile">
+                <span class="ico">📈</span>
+                <span>
+                    <strong>Career Readiness Report</strong>
+                    <small>Review your career development progress.</small>
+                </span>
+            </a>
+
+
+            <a href="job_tracker.html" class="tile">
+                <span class="ico">📋</span>
+                <span>
+                    <strong>Job Application Tracker</strong>
+                    <small>Manage your job applications.</small>
+                </span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     HOW IT WORKS
+========================================= -->
+
+<section class="section" id="how-it-works" style="background:var(--soft)">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="section-label">SIMPLE PROCESS</div>
+
+            <h2>Your Career Journey in Three Steps</h2>
+
+            <p>
+                Start with your resume and move towards a more informed career plan.
+            </p>
+
+        </div>
+
+
+        <div class="steps-grid">
+
+
+            <div class="step-card">
+
+                <div class="step-number">1</div>
+
+                <h3>Create Your Profile</h3>
+
+                <p>
+                    Sign up and add your education, skills,
+                    experience and career interests.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">2</div>
+
+                <h3>Analyse Your Career</h3>
+
+                <p>
+                    Use AI-powered resume analysis, job matching
+                    and skill gap insights.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">3</div>
+
+                <h3>Improve and Grow</h3>
+
+                <p>
+                    Follow recommendations, learn new skills
+                    and prepare for interviews.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     WHY RESUMEIQ
+========================================= -->
+
+<section class="section why" id="about">
+
+    <div class="container why-grid">
+
+
+        <div class="why-content">
+
+            <div class="section-label">
+                YOUR CAREER DEVELOPMENT PARTNER
+            </div>
+
+
+            <h2>
+                Understand Your Skills. Discover Your Opportunities.
+            </h2>
+
+
+            <p>
+                ResumeIQ connects resume improvement with career development.
+                Instead of focusing only on a resume score, the platform helps
+                users understand their skills and plan their next steps.
+            </p>
+
+
+            <ul class="why-list">
+
+                <li><span class="check">✓</span> Resume creation and intelligent analysis.</li>
+
+                <li><span class="check">✓</span> Job matching based on extracted skills.</li>
+
+                <li><span class="check">✓</span> Skill gap identification and learning guidance.</li>
+
+                <li><span class="check">✓</span> AI-powered interview practice.</li>
+
+                <li><span class="check">✓</span> Career progress and readiness reporting.</li>
+
+            </ul>
+
+
+            <a href="signup.html"
+               class="primary-btn"
+               style="background:white;color:#065F46;border-color:white;">
+
+                Get Started →
+
+            </a>
+
+        </div>
+
+
+
+        <div class="roadmap">
+
+            <h3>Your Career Growth Roadmap</h3>
+
+
+            <div class="roadmap-item">
+
+                <div class="roadmap-icon">📄</div>
+
+                <div>
+                    <h4>Resume Improvement</h4>
+                    <p>Build and improve your professional resume.</p>
+                </div>
+
+            </div>
+
+
+            <div class="roadmap-item">
+
+                <div class="roadmap-icon">🎯</div>
+
+                <div>
+                    <h4>Career Discovery</h4>
+                    <p>Explore job roles matching your skills.</p>
+                </div>
+
+            </div>
+
+
+            <div class="roadmap-item">
+
+                <div class="roadmap-icon">📚</div>
+
+                <div>
+                    <h4>Skill Development</h4>
+                    <p>Identify missing skills and plan improvements.</p>
+                </div>
+
+            </div>
+
+
+            <div class="roadmap-item">
+
+                <div class="roadmap-icon">🤖</div>
+
+                <div>
+                    <h4>Interview Practice</h4>
+                    <p>Practise questions with AI-powered feedback.</p>
+                </div>
+
+            </div>
+
+
+            <div class="roadmap-item">
+
+                <div class="roadmap-icon">📈</div>
+
+                <div>
+                    <h4>Career Readiness</h4>
+                    <p>Review your progress and next steps.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     CAREER JOURNEY
+========================================= -->
+
+<section class="section" id="career-preview">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="section-label">
+                CAREER DEVELOPMENT
+            </div>
+
+            <h2>
+                From Resume to Interview, in One Place
+            </h2>
+
+            <p>
+                Each stage of ResumeIQ builds on the one before it.
+            </p>
+
+        </div>
+
+
+        <div class="journey-wrap">
+
+            <div class="journey">
+
+
+                <div class="stage">
+
+                    <div class="stage-dot">📄</div>
+
+                    <div>
+                        <h4>Build</h4>
+                        <p>Create or upload your resume.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stage">
+
+                    <div class="stage-dot">✦</div>
+
+                    <div>
+                        <h4>Analyze</h4>
+                        <p>Review strengths and weak spots.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stage">
+
+                    <div class="stage-dot">🎯</div>
+
+                    <div>
+                        <h4>Discover</h4>
+                        <p>Find suitable job roles.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stage">
+
+                    <div class="stage-dot">📚</div>
+
+                    <div>
+                        <h4>Develop</h4>
+                        <p>Improve missing skills.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stage">
+
+                    <div class="stage-dot">🎤</div>
+
+                    <div>
+                        <h4>Prepare</h4>
+                        <p>Practise for interviews.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <p class="journey-note">
+                Your personalized results appear after you sign up and use the platform.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     CAREER READINESS REPORT
+========================================= -->
+
+<section class="section readiness-section">
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+            <div class="section-label">
+                YOUR CAREER PROGRESS
+            </div>
+
+            <h2>
+                Understand Your Career Readiness
+            </h2>
+
+            <p>
+                Bring your resume, skills, job matching and interview preparation
+                insights together in one report.
+            </p>
+
+        </div>
+
+
+
+        <div class="readiness-card">
+
+
+            <div>
+
+                <div class="section-label">
+                    RESUMEIQ CAREER REPORT
+                </div>
+
+                <h3>
+                    A Clearer Picture of Your Career Journey
+                </h3>
+
+                <p>
+                    Review your progress, understand areas that need improvement
+                    and discover the next steps towards your selected career.
+                </p>
+
+                <br>
+
+                <a href="career_report.html" class="primary-btn">
+                    Explore Career Report →
+                </a>
+
+            </div>
+
+
+
+            <div class="readiness-list">
+
+
+                <div class="readiness-item">
+
+                    <span>📄</span>
+
+                    <div>
+                        <strong>Resume Quality</strong>
+                        <small>Review resume strengths and improvements.</small>
+                    </div>
+
+                </div>
+
+
+                <div class="readiness-item">
+
+                    <span>🎯</span>
+
+                    <div>
+                        <strong>Job Compatibility</strong>
+                        <small>Understand how your skills match a role.</small>
+                    </div>
+
+                </div>
+
+
+                <div class="readiness-item">
+
+                    <span>📊</span>
+
+                    <div>
+                        <strong>Skill Coverage</strong>
+                        <small>Identify available and missing skills.</small>
+                    </div>
+
+                </div>
+
+
+                <div class="readiness-item">
+
+                    <span>🎤</span>
+
+                    <div>
+                        <strong>Interview Preparation</strong>
+                        <small>Review your interview practice progress.</small>
+                    </div>
+
+                </div>
+
+
+                <div class="readiness-item">
+
+                    <span>🚀</span>
+
+                    <div>
+                        <strong>Recommended Next Steps</strong>
+                        <small>Discover what to improve next.</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     CALL TO ACTION
+========================================= -->
+
+<section class="cta-section">
+
+    <div class="container">
+
+        <div class="cta-box">
+
+            <div class="section-label">
+                TAKE THE NEXT STEP
+            </div>
+
+
+            <h2>
+                Build a Better Resume. Build a Better Future.
+            </h2>
+
+
+            <p>
+                Start exploring your skills, improving your resume
+                and preparing for new career opportunities with ResumeIQ.
+            </p>
+
+
+            <a href="signup.html" class="primary-btn">
+                Create Your Account →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">
+
+                    <span class="logo-mark">R</span>
+
+                    <span class="logo-name" style="color:white;">
+                        Resume<span>IQ</span>
+                    </span>
+
+                </a>
+
+
+                <p>
+                    An AI-powered resume and career development platform
+                    designed to help you build, analyse and grow.
+                </p>
+
+            </div>
+
+
+
+            <div class="footer-column">
+
+                <h4>Platform</h4>
+
+                <a href="#features">Features</a>
+
+                <a href="#how-it-works">How It Works</a>
+
+                <a href="login.html">Login</a>
+
+                <a href="signup.html">Sign Up</a>
+
+            </div>
+
+
+
+            <div class="footer-column">
+
+                <h4>Explore</h4>
+
+                <a href="resume_builder.html">Resume Builder</a>
+
+                <a href="resume_analyzer.html">Resume Analyzer</a>
+
+                <a href="skill_gap.html">Skill Gap Analysis</a>
+
+                <a href="mock_interview.html">AI Mock Interview</a>
+
+                <a href="ai_assistant.html">AI Assistant</a>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="currentYear"></span> ResumeIQ. All rights reserved.
+            </p>
+
+            <p>
+                Build • Analyze • Grow
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script>
+
+/* =========================================
+   1. MOBILE NAVIGATION
+========================================= */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function() {
+
+    navLinks.classList.toggle("active");
+
+    const menuIsOpen = navLinks.classList.contains("active");
+
+    menuToggle.textContent = menuIsOpen ? "×" : "☰";
+
+    menuToggle.setAttribute("aria-expanded", menuIsOpen);
+
+});
+
+
+/* =========================================
+   2. CLOSE MOBILE MENU AFTER LINK CLICK
+========================================= */
+
+const navigationLinks = document.querySelectorAll(".nav-links a");
+
+navigationLinks.forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        navLinks.classList.remove("active");
+
+        menuToggle.textContent = "☰";
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        closeProductMenu();
+
+    });
+
+});
+
+
+/* =========================================
+   3. PRODUCT DROPDOWN
+========================================= */
+
+const productMenu = document.getElementById("productMenu");
+const productBtn = document.getElementById("productBtn");
+
+
+function closeProductMenu() {
+
+    productMenu.classList.remove("open");
+
+    productBtn.setAttribute("aria-expanded", "false");
+
+}
+
+
+productBtn.addEventListener("click", function(event) {
+
+    event.stopPropagation();
+
+    productMenu.classList.toggle("open");
+
+    const isOpen = productMenu.classList.contains("open");
+
+    productBtn.setAttribute("aria-expanded", isOpen);
+
+});
+
+
+/* Close dropdown when clicking outside */
+
+document.addEventListener("click", function(event) {
+
+    if (!productMenu.contains(event.target)) {
+
+        closeProductMenu();
+
+    }
+
+});
+
+
+/* Close dropdown with Escape key */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        closeProductMenu();
+
+    }
+
+});
+
+
+/* =========================================
+   4. FEATURE SHOWCASE TABS
+========================================= */
+
+const tabs = document.querySelectorAll(".tab");
+
+tabs.forEach(function(tab) {
+
+    tab.addEventListener("click", function() {
+
+
+        // Remove active status from all tabs
+
+        tabs.forEach(function(item) {
+
+            item.setAttribute("aria-selected", "false");
+
+        });
+
+
+        // Activate selected tab
+
+        tab.setAttribute("aria-selected", "true");
+
+
+        // Update preview icon
+
+        document.getElementById("panelIcon").textContent =
+            tab.dataset.icon;
+
+
+        // Update preview title
+
+        document.getElementById("panelTitle").textContent =
+            tab.dataset.title;
+
+
+        // Update preview description
+
+        document.getElementById("panelDesc").textContent =
+            tab.dataset.desc;
+
+
+        // Update preview button
+
+        const panelLink = document.getElementById("panelLink");
+
+        panelLink.href = tab.dataset.href;
+
+        panelLink.textContent = tab.dataset.cta + " →";
+
+    });
+
+});
+
+
+/* =========================================
+   5. AUTOMATIC FOOTER YEAR
+========================================= */
+
+document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+
+
+</script>
+
+</body>
+</html>
+```

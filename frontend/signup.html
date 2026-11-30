@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | ResumeIQ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="auth-body">
+
+<div class="auth-container">
+
+    <!-- Left Panel -->
+    <div class="auth-left">
+
+        <a href="index.html" class="auth-logo">
+            <span class="brand-icon">R</span>
+            Resume<span>IQ</span>
+        </a>
+
+        <div class="auth-left-content">
+
+            <span class="auth-tag">START YOUR JOURNEY</span>
+
+            <h1>Turn Your Career Goals Into Reality.</h1>
+
+            <p>
+                Create your ResumeIQ account and unlock intelligent
+                resume analysis, job matching and personalized
+                career development.
+            </p>
+
+            <div class="auth-benefits">
+                <div>✓ Build professional resumes</div>
+                <div>✓ Discover your skill gaps</div>
+                <div>✓ Prepare for job interviews</div>
+            </div>
+
+        </div>
+
+        <p class="auth-footer">Build • Analyze • Grow</p>
+
+    </div>
+
+
+    <!-- Right Panel -->
+    <div class="auth-right">
+
+        <div class="auth-form-container">
+
+            <a href="index.html" class="back-home">← Back to Home</a>
+
+            <span class="form-label">CREATE YOUR ACCOUNT</span>
+
+            <h2>Join ResumeIQ Today</h2>
+
+            <p class="form-description">
+                Enter your details to get started.
+            </p>
+
+            <form id="signupForm">
+
+                <label for="fullName">Full Name</label>
+
+                <input
+                    type="text"
+                    id="fullName"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email address"
+                    required
+                >
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Create a password (minimum 8 characters)"
+                    minlength="8"
+                    required
+                >
+
+                <label for="confirmPassword">Confirm Password</label>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Re-enter your password"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit" class="auth-submit">
+                    Create Account →
+                </button>
+
+                <p id="signupMessage"></p>
+
+            </form>
+
+            <p class="signup-link">
+                Already have an account?
+                <a href="login.html">Sign In</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
