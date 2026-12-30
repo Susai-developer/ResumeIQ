@@ -1,0 +1,27 @@
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" data-nav-open aria-label="Open menu" aria-controls="sidebar">
+    <svg class="icon"><use href="#i-menu"/></svg>
+  </button>
+  <h1 class="topbar-title">{{ page_title|default('ResumeIQ') }}</h1>
+
+  <form class="topbar-search" id="globalSearch" role="search">
+    <svg class="icon"><use href="#i-search"/></svg>
+    <input type="search" id="globalSearchInput" placeholder="Jump to a page..." aria-label="Search pages" autocomplete="off">
+  </form>
+
+  <div class="topbar-actions">
+    <div class="popover-wrap">
+      <button class="icon-btn" type="button" id="notifBtn" aria-label="Notifications" aria-expanded="false">
+        <svg class="icon"><use href="#i-bell"/></svg>
+      </button>
+      <div class="popover" id="notifPanel" hidden>
+        <strong>Notifications</strong>
+        <p class="muted">You&rsquo;re all caught up. Notification alerts are not built yet.</p>
+      </div>
+    </div>
+    <a class="avatar-link" href="{{ url_for('main.profile_page') }}" aria-label="My profile">
+      <span class="avatar">{{ (current_user_name or 'U')[:1]|upper }}</span>
+      <span class="avatar-name">{{ current_user_name }}</span>
+    </a>
+  </div>
+</header>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-head">
+  <h2>Interview Preparation</h2>
+  <p>Practice common and role-specific questions, then try the AI Mock Interview.</p>
+</div>
+<div class="card" style="margin-bottom:18px">
+  <div class="field" style="margin:0;max-width:340px"><label for="prepRole">Role</label>
+    <select class="select" id="prepRole"><option value="">General</option>{% for r in roles %}<option>{{ r }}</option>{% endfor %}</select></div>
+</div>
+<div id="prepResults"></div>
+<p style="margin-top:18px"><a class="btn" href="{{ url_for('interview.mock_page') }}">Start a mock interview</a></p>
+{% endblock %}
+
+{% block extra_js %}<script src="{{ url_for('static', filename='js/interview.js') }}"></script>{% endblock %}

@@ -1,0 +1,144 @@
+/* Responsive rules: laptop, tablet, mobile */
+@media (max-width: 1180px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .builder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .paper {
+    position: static;
+  }
+}
+
+@media (max-width: 960px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 50;
+    width: min(300px, 86vw);
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+  }
+
+  .app.nav-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .nav-toggle,
+  .sidebar-close {
+    display: inline-grid;
+  }
+
+  .nav-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(6, 56, 46, 0.5);
+  }
+
+  .app.nav-open .nav-overlay {
+    display: block;
+  }
+
+  .topbar {
+    padding: 12px 16px;
+  }
+
+  .topbar-search {
+    display: none;
+  }
+
+  .topbar-actions {
+    margin-left: auto;
+  }
+
+  .avatar-name {
+    display: none;
+  }
+
+  .content {
+    padding: 18px 16px 32px;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero,
+  .auth-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth-side {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .quick-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topbar-title {
+    font-size: 17px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .break-row {
+    grid-template-columns: 110px 1fr 48px;
+  }
+
+  .break-note {
+    margin-left: 0;
+  }
+
+  .msg {
+    max-width: 92%;
+  }
+
+  .paper {
+    padding: 20px;
+  }
+
+  .hero {
+    padding-top: 16px;
+  }
+}
+
+@media print {
+  .sidebar,
+  .topbar,
+  .no-print,
+  .nav-overlay,
+  .toast-area {
+    display: none !important;
+  }
+
+  .app {
+    display: block;
+  }
+
+  .content {
+    padding: 0;
+  }
+
+  .paper {
+    border: 0;
+    box-shadow: none;
+  }
+}

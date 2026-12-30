@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-head">
+  <h2>Job Tracker</h2>
+  <p>Keep every application in one place and move it through your pipeline.</p>
+</div>
+<form class="card" id="trackerForm" style="margin-bottom:18px">
+  <div class="grid grid-4">
+    <div class="field"><label for="company">Company</label><input class="input" id="company" name="company" required></div>
+    <div class="field"><label for="role">Role</label><input class="input" id="role" name="role" required></div>
+    <div class="field"><label for="link">Posting link</label><input class="input" id="link" name="link" type="url" placeholder="https://"></div>
+    <div class="field"><label for="status">Status</label><select class="select" id="status" name="status">{% for s in statuses %}<option>{{ s }}</option>{% endfor %}</select></div>
+  </div>
+  <button class="btn" type="submit"><svg class="icon"><use href="#i-plus"/></svg>Add application</button>
+</form>
+<div id="trackerEmpty" class="card" hidden><div class="empty"><strong>No applications yet</strong>Add your first one above.</div></div>
+<div class="board" id="board"></div>
+{% endblock %}
+
+{% block extra_js %}<script src="{{ url_for('static', filename='js/jobs.js') }}"></script>{% endblock %}

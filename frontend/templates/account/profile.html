@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-head">
+  <h2>My Profile</h2>
+  <p>These details pre-fill the builder, skill gap, roadmap and job matching.</p>
+</div>
+<form class="card form-narrow" id="profileForm">
+  <div class="field"><label for="full_name">Full name</label><input class="input" id="full_name" name="full_name" required></div>
+  <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" disabled><p class="hint">Email cannot be changed here.</p></div>
+  <div class="grid grid-2">
+    <div class="field"><label for="phone">Phone</label><input class="input" id="phone" name="phone"></div>
+    <div class="field"><label for="location">Location</label><input class="input" id="location" name="location"></div>
+  </div>
+  <div class="field"><label for="target_role">Target role</label><input class="input" id="target_role" name="target_role" list="roleList" placeholder="Python Developer"></div>
+  <datalist id="roleList"><option>Python Developer</option><option>Full Stack Developer</option><option>Frontend Developer</option><option>Data Analyst</option><option>Data Scientist</option><option>DevOps Engineer</option><option>UI/UX Designer</option></datalist>
+  <div class="field"><label for="skills">Skills (comma separated)</label><textarea class="textarea" id="skills" name="skills"></textarea></div>
+  <button class="btn" type="submit">Save profile</button>
+</form>
+{% endblock %}
+
+{% block extra_js %}<script src="{{ url_for('static', filename='js/account.js') }}"></script>{% endblock %}

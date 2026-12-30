@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-head">
+  <h2>AI Career Assistant</h2>
+  <p>Ask about resumes, job search, skills or interviews.</p>
+</div>
+{% if not ai_ready %}<div class="notice">AI is not configured. Add <code>GEMINI_API_KEY</code> to the server <code>.env</code> file to enable the assistant.</div>{% endif %}
+<div class="tab-row">
+  <button class="btn btn-ghost btn-sm" data-prompt="How can I make my resume stand out for a first job?">Resume tips</button>
+  <button class="btn btn-ghost btn-sm" data-prompt="How should I answer 'Tell me about yourself'?">Tell me about yourself</button>
+  <button class="btn btn-ghost btn-sm" data-prompt="How do I ask for a salary raise?">Salary talk</button>
+</div>
+<div class="card chat">
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <form class="chat-form" id="chatForm">
+    <input class="input" id="chatInput" placeholder="Type your question..." aria-label="Message" autocomplete="off">
+    <button class="btn" type="submit"><svg class="icon"><use href="#i-send"/></svg>Send</button>
+  </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}<script src="{{ url_for('static', filename='js/assistant.js') }}"></script>{% endblock %}

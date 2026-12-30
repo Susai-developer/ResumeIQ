@@ -1,0 +1,1531 @@
+{% extends "base.html" %}
+
+{% block title %}Resume Analyzer | ResumeIQ{% endblock %}
+
+{% block content %}
+
+<style>
+.resume-analyzer-page {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 28px 20px 56px;
+    color: #1F2A44;
+    font-family: inherit;
+}
+
+.resume-analyzer-page [hidden] {
+    display: none !important;
+}
+
+.ra-header {
+    margin-bottom: 28px;
+}
+
+.ra-header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #E8F0FE;
+    color: #1F2A44;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.ra-header-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #F59E0B;
+}
+
+.ra-header h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #1F2A44;
+}
+
+.ra-header p {
+    margin: 0;
+    max-width: 680px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #475569;
+}
+
+.ra-workspace {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.ra-upload-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 12px 32px rgba(31, 42, 68, 0.07);
+}
+
+.ra-upload-zone {
+    border: 2px dashed #CBD5E1;
+    border-radius: 16px;
+    background: #F8FAFC;
+    padding: 40px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.ra-upload-zone:hover {
+    border-color: #1F2A44;
+    background: #E8F0FE;
+}
+
+.ra-upload-zone:focus-visible {
+    outline: 3px solid #F59E0B;
+    outline-offset: 2px;
+}
+
+.ra-upload-zone.drag-over {
+    border-color: #F59E0B;
+    background: #E8F0FE;
+    transform: scale(1.01);
+}
+
+.ra-upload-icon-box {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    border-radius: 16px;
+    background: #E8F0FE;
+    color: #1F2A44;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ra-upload-zone h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1F2A44;
+}
+
+.ra-upload-subtitle {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: #64748B;
+}
+
+.ra-browse-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border: 1px solid #1F2A44;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #1F2A44;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.ra-browse-btn:hover {
+    background: #1F2A44;
+    color: #FFFFFF;
+}
+
+.ra-format-meta {
+    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ra-format-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ra-selected-file {
+    margin-top: 20px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: #E8F0FE;
+    border: 1px solid #BFDBFE;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.ra-file-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #1F2A44;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+}
+
+.ra-file-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.ra-file-details strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1F2A44;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ra-file-details span {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    color: #475569;
+}
+
+.ra-remove-btn {
+    padding: 8px 14px;
+    border: 1px solid #FECACA;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #DC2626;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ra-remove-btn:hover {
+    background: #FEF2F2;
+    border-color: #FCA5A5;
+}
+
+.ra-upload-status {
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 20px;
+    color: #475569;
+}
+
+.ra-upload-status.is-error {
+    color: #DC2626;
+}
+
+.ra-upload-actions {
+    margin-top: 18px;
+}
+
+.ra-analyze-btn {
+    width: 100%;
+    padding: 15px 24px;
+    border: none;
+    border-radius: 12px;
+    background: #1F2A44;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(31, 42, 68, 0.2);
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.ra-analyze-btn:hover:not(:disabled) {
+    background: #162036;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px rgba(31, 42, 68, 0.24);
+}
+
+.ra-analyze-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.ra-analyze-accent {
+    color: #F59E0B;
+}
+
+.ra-loading-section {
+    max-width: 720px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    padding: 40px 32px;
+    box-shadow: 0 14px 36px rgba(31, 42, 68, 0.08);
+}
+
+.ra-scanner-visual {
+    width: 92px;
+    height: 92px;
+    margin: 0 auto 22px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ra-scanner-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid #E8F0FE;
+    border-top-color: #F59E0B;
+    border-right-color: #1F2A44;
+    animation: ra-spin 1.4s linear infinite;
+}
+
+.ra-scanner-ring-inner {
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    border: 2px solid #E8F0FE;
+    border-bottom-color: #1F2A44;
+    animation: ra-spin-reverse 2s linear infinite;
+}
+
+.ra-scanner-core {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #1F2A44;
+    color: #F59E0B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+}
+
+@keyframes ra-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes ra-spin-reverse {
+    from {
+        transform: rotate(360deg);
+    }
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+.ra-loading-header {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.ra-loading-eyebrow {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #E8F0FE;
+    color: #1F2A44;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.ra-loading-header h2 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 800;
+    color: #1F2A44;
+}
+
+.ra-loading-header p {
+    margin: 0;
+    font-size: 14px;
+    color: #475569;
+}
+
+.ra-progress-wrapper {
+    margin-bottom: 26px;
+}
+
+.ra-progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.ra-progress-meta strong {
+    color: #1F2A44;
+    font-size: 14px;
+}
+
+.ra-progress-track {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: #E8F0FE;
+    overflow: hidden;
+}
+
+.ra-progress-bar {
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1F2A44 0%, #F59E0B 100%);
+    transition: width 0.4s ease;
+}
+
+.ra-stages-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ra-stage-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.ra-stage-item.active {
+    background: #E8F0FE;
+    border-color: #1F2A44;
+    transform: translateX(3px);
+}
+
+.ra-stage-item.completed {
+    background: #FFFFFF;
+    border-color: #BBF7D0;
+}
+
+.ra-stage-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #E2E8F0;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.ra-stage-item.active .ra-stage-num {
+    background: #1F2A44;
+    color: #FFFFFF;
+}
+
+.ra-stage-item.completed .ra-stage-num {
+    background: #059669;
+    color: #FFFFFF;
+}
+
+.ra-stage-label {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1F2A44;
+}
+
+.ra-stage-status {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748B;
+}
+
+.ra-stage-item.active .ra-stage-status {
+    color: #F59E0B;
+}
+
+.ra-stage-item.completed .ra-stage-status {
+    color: #059669;
+}
+
+.ra-results-section {
+    animation: ra-fade-in 0.35s ease;
+}
+
+@keyframes ra-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ra-dashboard-topbar {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 24px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(31, 42, 68, 0.05);
+}
+
+.ra-dashboard-title-wrap span {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #E8F0FE;
+    color: #1F2A44;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.ra-dashboard-title-wrap h2 {
+    margin: 0 0 4px;
+    font-size: 24px;
+    font-weight: 800;
+    color: #1F2A44;
+}
+
+.ra-dashboard-title-wrap p {
+    margin: 0;
+    font-size: 14px;
+    color: #64748B;
+}
+
+.ra-action-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ra-btn-primary {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #1F2A44;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.ra-btn-primary:hover {
+    background: #162036;
+    transform: translateY(-1px);
+}
+
+.ra-btn-amber {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #F59E0B;
+    color: #1F2A44;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.ra-btn-amber:hover {
+    background: #D97706;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.ra-btn-outline {
+    padding: 10px 16px;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #1F2A44;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ra-btn-outline:hover:not(:disabled) {
+    background: #E8F0FE;
+    border-color: #1F2A44;
+}
+
+.ra-btn-outline:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.ra-score-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.ra-score-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 6px 18px rgba(31, 42, 68, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.ra-score-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.ra-score-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    line-height: 1.4;
+}
+
+.ra-score-ring {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: conic-gradient(#CBD5E1 0deg, #E8F0FE 0deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.ra-score-ring-inner {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: #1F2A44;
+}
+
+.ra-score-value {
+    font-size: 28px;
+    font-weight: 800;
+    color: #1F2A44;
+    line-height: 1.1;
+}
+
+.ra-score-value.is-unavailable {
+    font-size: 15px;
+    font-weight: 700;
+    color: #64748B;
+}
+
+.ra-score-sub {
+    font-size: 12px;
+    color: #64748B;
+}
+
+.ra-score-bar-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: #E8F0FE;
+    overflow: hidden;
+}
+
+.ra-score-bar-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    background: #1F2A44;
+    transition: width 0.5s ease;
+}
+
+.ra-nav-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.ra-nav-section-heading h3 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #1F2A44;
+}
+
+.ra-nav-section-heading p {
+    margin: 0;
+    font-size: 14px;
+    color: #64748B;
+}
+
+.ra-nav-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.ra-nav-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.ra-nav-card:hover {
+    border-color: #1F2A44;
+    box-shadow: 0 12px 26px rgba(31, 42, 68, 0.09);
+    transform: translateY(-2px);
+}
+
+.ra-nav-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.ra-nav-card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #E8F0FE;
+    color: #1F2A44;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ra-nav-card:hover .ra-nav-card-icon {
+    background: #1F2A44;
+    color: #F59E0B;
+}
+
+.ra-nav-step-badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.ra-nav-card h4 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #1F2A44;
+}
+
+.ra-nav-card p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #64748B;
+}
+
+.ra-nav-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid #F1F5F9;
+}
+
+.ra-nav-data-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #E8F0FE;
+    color: #1F2A44;
+}
+
+.ra-nav-data-pill.is-empty {
+    background: #F1F5F9;
+    color: #64748B;
+}
+
+.ra-view-details-btn {
+    border: none;
+    background: transparent;
+    color: #1F2A44;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ra-nav-card:hover .ra-view-details-btn {
+    color: #D97706;
+}
+
+.ra-dashboard-footer {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.ra-dashboard-footer p {
+    margin: 0;
+    max-width: 620px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #64748B;
+}
+
+.ra-section-view {
+    animation: ra-fade-in 0.25s ease;
+}
+
+.ra-section-header-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(31, 42, 68, 0.05);
+}
+
+.ra-section-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.ra-step-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #1F2A44;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ra-step-pill-accent {
+    color: #F59E0B;
+}
+
+.ra-section-header-card h2 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 800;
+    color: #1F2A44;
+}
+
+.ra-section-header-card p {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.5;
+}
+
+.ra-section-progress-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: #E8F0FE;
+    overflow: hidden;
+}
+
+.ra-section-progress-bar {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1F2A44 0%, #F59E0B 100%);
+    transition: width 0.3s ease;
+}
+
+.ra-section-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.ra-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.ra-info-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 4px 16px rgba(31, 42, 68, 0.04);
+}
+
+.ra-info-card h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1F2A44;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ra-info-card-sub {
+    margin: -6px 0 14px;
+    font-size: 13px;
+    color: #64748B;
+}
+
+.ra-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ra-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    background: #E8F0FE;
+    color: #1F2A44;
+}
+
+.ra-chip.is-matched {
+    background: #ECFDF5;
+    color: #065F46;
+    border: 1px solid #A7F3D0;
+}
+
+.ra-chip.is-missing {
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #FDE68A;
+}
+
+.ra-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ra-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.ra-table th {
+    text-align: left;
+    padding: 10px 12px;
+    background: #F8FAFC;
+    border-bottom: 1px solid #E2E8F0;
+    color: #475569;
+    font-weight: 700;
+}
+
+.ra-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #F1F5F9;
+    color: #1F2A44;
+    vertical-align: top;
+}
+
+.ra-report-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ra-report-list li {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #334155;
+}
+
+.ra-prose {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #334155;
+}
+
+.ra-empty-notice {
+    padding: 18px;
+    border-radius: 12px;
+    background: #F8FAFC;
+    border: 1px dashed #CBD5E1;
+    color: #64748B;
+    font-size: 14px;
+    margin: 0;
+}
+
+.ra-metric-bar-row {
+    margin-bottom: 14px;
+}
+
+.ra-metric-bar-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1F2A44;
+    margin-bottom: 6px;
+}
+
+.ra-section-footer-nav {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 16px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.ra-section-footer-center {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+@media (max-width: 1024px) {
+    .ra-score-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .ra-nav-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ra-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ra-upload-card {
+        padding: 22px;
+    }
+
+    .ra-dashboard-topbar {
+        padding: 20px;
+    }
+
+    .ra-section-header-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 560px) {
+    .ra-score-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ra-header h1 {
+        font-size: 26px;
+    }
+
+    .ra-section-footer-nav {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ra-section-footer-nav button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .ra-action-group {
+        width: 100%;
+    }
+
+    .ra-action-group button {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+}
+</style>
+
+<div class="resume-analyzer-page">
+
+    <!-- STEP 1: PAGE HEADER -->
+    <header class="ra-header">
+        <div class="ra-header-badge">
+            <span class="ra-header-dot"></span>
+            ATS Resume Intelligence
+        </div>
+        <h1>Resume Analyzer</h1>
+        <p>
+            Upload your resume to evaluate ATS compatibility, analyze detected skills and keywords, and explore structured improvement insights.
+        </p>
+    </header>
+
+    <!-- STEP 1: INITIAL RESUME UPLOAD WORKSPACE -->
+    <section class="analyzer-workspace ra-workspace">
+        <form id="analyzerForm" novalidate>
+            <div class="ra-upload-card">
+                <div
+                    class="upload-zone ra-upload-zone"
+                    id="uploadZone"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Upload resume in PDF, DOC, or DOCX format"
+                >
+                    <div class="ra-upload-icon-box" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+
+                    <h2>Drag and drop your resume here</h2>
+                    <p class="ra-upload-subtitle">or choose a file from your computer</p>
+
+                    <button
+                        type="button"
+                        id="browseFileBtn"
+                        class="ra-browse-btn"
+                    >
+                        Browse File
+                    </button>
+
+                    <div class="ra-format-meta">
+                        <span class="ra-format-pill">PDF</span>
+                        <span class="ra-format-pill">DOC</span>
+                        <span class="ra-format-pill">DOCX</span>
+                        <span class="ra-format-pill">Max 5 MB</span>
+                    </div>
+
+                    <input
+                        type="file"
+                        id="fileInput"
+                        name="file"
+                        accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                        hidden
+                    >
+                </div>
+
+                <!-- SELECTED FILE DETAILS -->
+                <div
+                    id="selectedFileInfo"
+                    class="selected-file-info ra-selected-file"
+                    hidden
+                >
+                    <div class="selected-file-icon ra-file-badge" id="selectedFileTypeBadge">
+                        PDF
+                    </div>
+
+                    <div class="selected-file-details ra-file-details">
+                        <strong id="selectedFileName"></strong>
+                        <span id="selectedFileSize"></span>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="removeSelectedFile"
+                        class="remove-file-btn ra-remove-btn"
+                        aria-label="Remove selected file"
+                    >
+                        Remove
+                    </button>
+                </div>
+
+                <!-- VALIDATION / UPLOAD STATUS -->
+                <div
+                    id="uploadStatus"
+                    class="ra-upload-status"
+                    aria-live="polite"
+                ></div>
+
+                <!-- ANALYZE BUTTON -->
+                <div class="ra-upload-actions">
+                    <button
+                        type="submit"
+                        class="ra-analyze-btn"
+                        id="analyzeResumeBtn"
+                    >
+                        <span class="ra-analyze-accent">✦</span>
+                        Analyze Resume
+                    </button>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <!-- STEP 2: PROFESSIONAL ANALYSIS ANIMATION -->
+    <section
+        class="analyzer-loading ra-loading-section"
+        id="analyzerLoading"
+        hidden
+        aria-live="polite"
+    >
+        <div class="ra-scanner-visual" aria-hidden="true">
+            <div class="ra-scanner-ring"></div>
+            <div class="ra-scanner-ring-inner"></div>
+            <div class="ra-scanner-core">ATS</div>
+        </div>
+
+        <div class="ra-loading-header">
+            <span class="ra-loading-eyebrow">Resume Analysis Engine</span>
+            <h2>Analyzing Your Resume</h2>
+            <p id="analysisStatus">Preparing to upload your resume...</p>
+        </div>
+
+        <div class="ra-progress-wrapper">
+            <div class="ra-progress-meta">
+                <span>Scan Progress</span>
+                <strong id="analysisProgressText">0%</strong>
+            </div>
+            <div class="ra-progress-track">
+                <div
+                    class="ra-progress-bar"
+                    id="analysisProgressBar"
+                ></div>
+            </div>
+        </div>
+
+        <div class="ra-stages-list">
+            <div class="processing-step ra-stage-item" data-analysis-step="1">
+                <span class="ra-stage-num">01</span>
+                <span class="ra-stage-label">Uploading Resume</span>
+                <span class="processing-step-status ra-stage-status"></span>
+            </div>
+
+            <div class="processing-step ra-stage-item" data-analysis-step="2">
+                <span class="ra-stage-num">02</span>
+                <span class="ra-stage-label">Extracting Resume Content</span>
+                <span class="processing-step-status ra-stage-status"></span>
+            </div>
+
+            <div class="processing-step ra-stage-item" data-analysis-step="3">
+                <span class="ra-stage-num">03</span>
+                <span class="ra-stage-label">Checking ATS Compatibility</span>
+                <span class="processing-step-status ra-stage-status"></span>
+            </div>
+
+            <div class="processing-step ra-stage-item" data-analysis-step="4">
+                <span class="ra-stage-num">04</span>
+                <span class="ra-stage-label">Analyzing Skills and Keywords</span>
+                <span class="processing-step-status ra-stage-status"></span>
+            </div>
+
+            <div class="processing-step ra-stage-item" data-analysis-step="5">
+                <span class="ra-stage-num">05</span>
+                <span class="ra-stage-label">Generating Analysis Report</span>
+                <span class="processing-step-status ra-stage-status"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- STEP 3 - STEP 6: INTERACTIVE ANALYSIS RESULTS -->
+    <section
+        class="analyzer-results-section ra-results-section"
+        id="results"
+        hidden
+        aria-live="polite"
+    ></section>
+
+    <!-- RESULTS TEMPLATE -->
+    <template id="analyzerResultsTemplate">
+        <div class="analyzer-results-content">
+
+            <!-- DASHBOARD VIEW -->
+            <div id="analysisDashboardView">
+                <div class="ra-dashboard-topbar">
+                    <div class="ra-dashboard-title-wrap">
+                        <span>Analysis Complete</span>
+                        <h2>ATS Resume Analysis Dashboard</h2>
+                        <p id="analysisReportSubtitle">Detailed evaluation based on your uploaded resume.</p>
+                    </div>
+
+                    <div class="ra-action-group">
+                        <button
+                            type="button"
+                            class="ra-btn-primary"
+                            id="downloadAnalysisReport"
+                        >
+                            Download Analysis Report
+                        </button>
+                        <button
+                            type="button"
+                            class="ra-btn-amber"
+                            id="reanalyzeResumeBtn"
+                        >
+                            Analyze Another Resume
+                        </button>
+                        <button
+                            type="button"
+                            class="ra-btn-outline"
+                            id="returnToAnalyzerBtn"
+                        >
+                            Return to Resume Analyzer
+                        </button>
+                    </div>
+                </div>
+
+                <!-- FOUR SCORE CARDS -->
+                <div class="ra-score-grid" id="analysisScoreGrid">
+                    <div class="ra-score-card">
+                        <div class="ra-score-card-top">
+                            <div>
+                                <div class="ra-score-label">Overall Resume Score</div>
+                                <div class="ra-score-value" id="overallScore">--</div>
+                            </div>
+                            <div class="ra-score-ring" data-score="overall">
+                                <div class="ra-score-ring-inner" id="overallScoreRingText">--</div>
+                            </div>
+                        </div>
+                        <div class="ra-score-bar-track">
+                            <div class="ra-score-bar-fill" id="overallScoreBar"></div>
+                        </div>
+                        <div class="ra-score-sub" id="overallScoreLabel">Calculated from backend evaluation</div>
+                    </div>
+
+                    <div class="ra-score-card">
+                        <div class="ra-score-card-top">
+                            <div>
+                                <div class="ra-score-label">ATS Compatibility Score</div>
+                                <div class="ra-score-value" id="atsScore">--</div>
+                            </div>
+                            <div class="ra-score-ring" data-score="ats">
+                                <div class="ra-score-ring-inner" id="atsScoreRingText">--</div>
+                            </div>
+                        </div>
+                        <div class="ra-score-bar-track">
+                            <div class="ra-score-bar-fill" id="atsScoreBar"></div>
+                        </div>
+                        <div class="ra-score-sub">Formatting &amp; ATS readability</div>
+                    </div>
+
+                    <div class="ra-score-card">
+                        <div class="ra-score-card-top">
+                            <div>
+                                <div class="ra-score-label">Skills Match Score</div>
+                                <div class="ra-score-value" id="skillsMatchScore">--</div>
+                            </div>
+                            <div class="ra-score-ring" data-score="skills">
+                                <div class="ra-score-ring-inner" id="skillsScoreRingText">--</div>
+                            </div>
+                        </div>
+                        <div class="ra-score-bar-track">
+                            <div class="ra-score-bar-fill" id="skillsMatchScoreBar"></div>
+                        </div>
+                        <div class="ra-score-sub">Detected &amp; matched skills coverage</div>
+                    </div>
+
+                    <div class="ra-score-card">
+                        <div class="ra-score-card-top">
+                            <div>
+                                <div class="ra-score-label">Job Match Score</div>
+                                <div class="ra-score-value" id="jobMatchScore">--</div>
+                            </div>
+                            <div class="ra-score-ring" data-score="job">
+                                <div class="ra-score-ring-inner" id="jobScoreRingText">--</div>
+                            </div>
+                        </div>
+                        <div class="ra-score-bar-track">
+                            <div class="ra-score-bar-fill" id="jobMatchScoreBar"></div>
+                        </div>
+                        <div class="ra-score-sub">Alignment with target requirements</div>
+                    </div>
+                </div>
+
+                <!-- 10 ANALYSIS NAVIGATION CARDS -->
+                <div class="ra-nav-section-heading">
+                    <div>
+                        <h3>Detailed Analysis Sections</h3>
+                        <p>Select any card below to inspect that report section in detail.</p>
+                    </div>
+                </div>
+
+                <div class="ra-nav-grid" id="analysisNavGrid"></div>
+
+                <!-- DASHBOARD FOOTER -->
+                <div class="ra-dashboard-footer">
+                    <p>
+                        All insights and scores are derived strictly from your uploaded resume content and backend analysis results. Missing fields indicate data not returned for this scan.
+                    </p>
+                    <div class="ra-action-group">
+                        <button
+                            type="button"
+                            class="ra-btn-outline"
+                            id="footerDownloadReportBtn"
+                        >
+                            Download Analysis Report
+                        </button>
+                        <button
+                            type="button"
+                            class="ra-btn-primary"
+                            id="footerAnalyzeAnotherBtn"
+                        >
+                            Analyze Another Resume
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SINGLE SECTION REPORT VIEW -->
+            <div id="analysisSectionView" class="ra-section-view" hidden>
+                <div class="ra-section-header-card">
+                    <div class="ra-section-header-top">
+                        <div class="ra-step-pill" id="sectionStepIndicator">
+                            Step 1 of 10
+                        </div>
+                        <button
+                            type="button"
+                            class="ra-btn-outline"
+                            id="sectionTopBackBtn"
+                        >
+                            ← Back to Dashboard
+                        </button>
+                    </div>
+
+                    <h2 id="sectionViewTitle">Overview</h2>
+                    <p id="sectionViewDesc">Executive summary and key findings.</p>
+
+                    <div class="ra-section-progress-track">
+                        <div class="ra-section-progress-bar" id="sectionViewProgressBar"></div>
+                    </div>
+                </div>
+
+                <div class="ra-section-body" id="analysisSectionBody"></div>
+
+                <div class="ra-section-footer-nav">
+                    <button
+                        type="button"
+                        class="ra-btn-outline"
+                        id="sectionPrevBtn"
+                    >
+                        ← Previous
+                    </button>
+
+                    <div class="ra-section-footer-center">
+                        <button
+                            type="button"
+                            class="ra-btn-primary"
+                            id="sectionBackToDashboardBtn"
+                        >
+                            Back to Dashboard
+                        </button>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="ra-btn-amber"
+                        id="sectionNextBtn"
+                    >
+                        Next →
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </template>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/resume.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,129 @@
+{% macro item(key, endpoint, icon, label, params={}) %}
+<a
+    class="nav-link{% if active == key %} active{% endif %}"
+    href="{{ url_for(endpoint, **params) }}"
+    {% if active == key %}aria-current="page"{% endif %}
+>
+    <svg class="icon">
+        <use href="#i-{{ icon }}"/>
+    </svg>
+
+    <span>{{ label }}</span>
+</a>
+{% endmacro %}
+
+
+<aside class="sidebar" id="sidebar" aria-label="Main navigation">
+
+    <!-- Brand -->
+    <div class="sidebar-head">
+
+        <a class="brand" href="{{ url_for('main.dashboard') }}">
+            <img
+                src="{{ url_for('static', filename='images/logo.png') }}"
+                alt="ResumeIQ Logo"
+                class="sidebar-logo"
+            >
+        </a>
+
+        <button
+            class="icon-btn sidebar-close"
+            type="button"
+            data-nav-close
+            aria-label="Close menu"
+        >
+            <svg class="icon">
+                <use href="#i-x"/>
+            </svg>
+        </button>
+
+    </div>
+
+
+    <!-- Navigation -->
+    <nav class="nav">
+
+        <div class="nav-group">
+
+            <p class="nav-title">OVERVIEW</p>
+
+            {{ item('dashboard', 'main.dashboard', 'home', 'Dashboard') }}
+
+            <!-- Create New Resume -->
+            <a
+                class="nav-link"
+                href="#"
+                data-open-target-resume
+                aria-haspopup="dialog"
+                aria-controls="targetResumeModal"
+            >
+                <svg class="icon">
+                    <use href="#i-file-plus"/>
+                </svg>
+
+                <span>Create New Resume</span>
+            </a>
+
+            {{ item('builder', 'resume.builder_page', 'file-text', 'Resume Builder') }}
+
+            {{ item('analyzer', 'resume.analyzer_page', 'scan', 'Resume Analyzer') }}
+
+        </div>
+
+
+        <div class="nav-group">
+
+            <p class="nav-title">CAREER DEVELOPMENT</p>
+
+            {{ item('jobs', 'jobs.recommendations_page', 'briefcase', 'Job Recommendations') }}
+
+            {{ item('skills', 'skills.gap_page', 'target', 'Skill Gap Analysis') }}
+
+            {{ item('roadmap', 'roadmap.roadmap_page', 'map', 'Learning Roadmap') }}
+
+        </div>
+
+
+        <div class="nav-group">
+
+            <p class="nav-title">INTERVIEW PREPARATION</p>
+
+            {{ item('prep', 'interview.prep_page', 'chat', 'Interview Preparation') }}
+
+            {{ item('mock', 'interview.mock_page', 'mic', 'AI Mock Interview') }}
+
+        </div>
+
+
+        <div class="nav-group">
+
+            <p class="nav-title">PRODUCTIVITY</p>
+
+            {{ item('tracker', 'jobs.tracker_page', 'kanban', 'Job Tracker') }}
+
+        </div>
+
+
+        <div class="nav-group">
+
+            <p class="nav-title">ACCOUNT</p>
+
+            {{ item('profile', 'main.profile_page', 'user', 'My Profile') }}
+
+            {{ item('settings', 'settings.settings_page', 'settings', 'Settings') }}
+
+            <a class="nav-link" href="{{ url_for('auth.logout_page') }}" data-logout>
+
+                <svg class="icon">
+                    <use href="#i-logout"/>
+                </svg>
+
+                <span>Logout</span>
+
+            </a>
+
+        </div>
+
+    </nav>
+
+</aside>

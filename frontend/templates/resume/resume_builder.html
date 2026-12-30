@@ -1,0 +1,1512 @@
+{% extends "base.html" %}
+
+{% block title %}Resume Builder | ResumeIQ{% endblock %}
+
+{% block content %}
+
+<style>
+.resume-builder-page {
+    width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+    animation: builderFadeIn 0.5s ease both;
+}
+
+.resume-builder-page * {
+    box-sizing: border-box;
+}
+
+.builder-page-head {
+    margin-bottom: 24px;
+}
+
+.builder-page-head h2 {
+    margin-bottom: 8px;
+    font-size: clamp(23px, 3vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.builder-page-head p {
+    max-width: 720px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.builder-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 22px;
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--sky);
+}
+
+.builder-intro h3 {
+    margin: 0 0 6px;
+    color: var(--navy);
+    font-size: 16px;
+}
+
+.builder-intro p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.builder-intro-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: var(--white);
+    color: var(--navy);
+    font-size: 23px;
+}
+
+.builder-workspace {
+    display: block;
+    width: 100%;
+    animation: builderSlideUp 0.4s ease both;
+}
+
+.builder-workspace[hidden] {
+    display: none !important;
+}
+
+.builder {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: start;
+    gap: 22px;
+    min-width: 0;
+}
+
+#builderForm {
+    min-width: 0;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+}
+
+.builder-progress-card {
+    margin-bottom: 22px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--white);
+}
+
+.builder-progress-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.builder-progress-top strong {
+    font-size: 13px;
+}
+
+.builder-progress-top span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.builder-progress-track {
+    width: 100%;
+    height: 7px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--sky);
+}
+
+.builder-progress-fill {
+    width: 14.28%;
+    height: 100%;
+    border-radius: 20px;
+    background: var(--amber);
+    transition: width 0.3s ease;
+}
+
+.builder-step-dots {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    margin-top: 15px;
+}
+
+.builder-step-dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--sky);
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.builder-step-dot.active,
+.builder-step-dot.completed {
+    background: var(--navy);
+    color: white;
+}
+
+.builder-section {
+    display: none;
+    margin-bottom: 25px;
+    padding-bottom: 23px;
+    border-bottom: 1px solid var(--border);
+    animation: builderSlideUp 0.3s ease both;
+}
+
+.builder-section.active {
+    display: block;
+}
+
+.builder-section:last-of-type {
+    border-bottom: 0;
+}
+
+.builder-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 19px;
+}
+
+.builder-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--sky);
+    color: var(--navy);
+}
+
+.builder-section-icon .icon {
+    width: 19px;
+    height: 19px;
+}
+
+.builder-section-heading h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.builder-section-heading p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.builder-section .field {
+    min-width: 0;
+    margin-bottom: 16px;
+}
+
+.builder-section .field label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.builder-section .input,
+.builder-section .textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--border-dark);
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.builder-section .input {
+    min-height: 44px;
+    padding: 10px 12px;
+}
+
+.builder-section .textarea {
+    min-height: 125px;
+    padding: 12px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.builder-section .input:focus,
+.builder-section .textarea:focus {
+    border-color: var(--amber);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.12);
+}
+
+.builder-section .input::placeholder,
+.builder-section .textarea::placeholder {
+    color: #94A3B8;
+}
+
+.builder-help {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* JOB-SPECIFIC QUESTIONS */
+
+.gemini-fields-card {
+    margin-bottom: 23px;
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--white);
+}
+
+.gemini-fields-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.gemini-fields-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: var(--sky);
+    color: var(--navy);
+    font-size: 20px;
+}
+
+.gemini-fields-header h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.gemini-fields-header p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.gemini-fields-status {
+    margin-bottom: 13px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.gemini-generated-section {
+    margin-top: 17px;
+    padding-top: 17px;
+    border-top: 1px solid var(--border);
+}
+
+.gemini-generated-section h4 {
+    margin: 0 0 14px;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.gemini-generated-field {
+    margin-bottom: 15px;
+}
+
+.gemini-generated-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.gemini-generated-field input,
+.gemini-generated-field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 12px;
+    border: 1px solid var(--border-dark);
+    border-radius: 10px;
+    outline: none;
+    background: white;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.gemini-generated-field textarea {
+    min-height: 95px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.gemini-generated-field input:focus,
+.gemini-generated-field textarea:focus {
+    border-color: var(--amber);
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.12);
+}
+
+.gemini-generated-field .required-mark {
+    color: #DC2626;
+}
+
+.gemini-fields-empty {
+    padding: 18px;
+    border: 1px dashed var(--border-dark);
+    border-radius: 11px;
+    background: var(--white);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.builder-ai-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.builder-ai-button .icon {
+    width: 15px;
+    height: 15px;
+}
+
+.builder-list {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.builder-list:empty {
+    display: none;
+}
+
+.builder-list .repeat-item {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #FAFCFF;
+    animation: builderSlideUp 0.3s ease both;
+}
+
+.builder-list .repeat-item .field:last-child {
+    margin-bottom: 0;
+}
+
+.builder-add-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.builder-add-button .icon {
+    width: 16px;
+    height: 16px;
+}
+
+.builder-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.builder-navigation button {
+    min-height: 44px;
+}
+
+.builder-navigation-right {
+    display: flex;
+    gap: 9px;
+}
+
+.builder-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.builder-actions button {
+    min-height: 44px;
+}
+
+/* LIVE PREVIEW */
+
+.builder-preview-column {
+    position: sticky;
+    top: 20px;
+    min-width: 0;
+}
+
+.preview-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 13px;
+}
+
+.preview-heading h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.preview-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 30px;
+    background: var(--sky);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.preview-status span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success);
+}
+
+.resume-builder-page .paper {
+    min-height: 650px;
+    overflow-wrap: anywhere;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+/* SAVED RESUMES */
+
+.saved-resumes-card {
+    margin-top: 24px;
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+}
+
+.saved-resumes-heading {
+    margin-bottom: 15px;
+}
+
+.saved-resumes-heading h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.saved-resumes-heading p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#savedList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#savedList li {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+#savedList li:last-child {
+    border-bottom: 0;
+}
+
+@keyframes builderFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes builderSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 1050px) {
+    .builder {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .builder-preview-column {
+        position: static;
+    }
+}
+
+@media (max-width: 650px) {
+    #builderForm {
+        padding: 16px;
+    }
+
+    .builder-intro {
+        padding: 16px;
+    }
+
+    .builder-navigation {
+        align-items: stretch;
+    }
+
+    .builder-navigation button {
+        flex: 1;
+    }
+
+    .builder-navigation-right {
+        flex: 1;
+    }
+
+    .builder-actions {
+        flex-direction: column;
+    }
+
+    .builder-actions button {
+        width: 100%;
+    }
+
+    .saved-resumes-card {
+        padding: 17px;
+    }
+
+    .gemini-fields-card {
+        padding: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .resume-builder-page * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+
+
+<div class="resume-builder-page" id="resumeBuilderPage">
+
+    <!-- PAGE HEADER -->
+
+    <div class="builder-page-head">
+        <h2>Resume Builder</h2>
+
+        <p>
+            Create a professional, ATS-friendly resume tailored to your target job.
+        </p>
+    </div>
+
+
+    <!-- INTRO -->
+
+    <div class="builder-intro">
+
+        <div>
+            <h3>Build a resume that represents your career.</h3>
+
+            <p>
+                Complete each section and watch your resume take shape
+                with the live preview.
+            </p>
+        </div>
+
+        <div class="builder-intro-icon">
+            <svg class="icon">
+                <use href="#i-file-text"/>
+            </svg>
+        </div>
+
+    </div>
+
+
+    <!-- BUILDER WORKSPACE -->
+
+    <div class="builder-workspace" id="builderWorkspace">
+
+        <div class="builder">
+
+            <form
+                class="card"
+                id="builderForm"
+                onsubmit="return false"
+            >
+
+                <!-- PROGRESS -->
+
+                <div class="builder-progress-card">
+
+                    <div class="builder-progress-top">
+
+                        <strong id="builderStepLabel">
+                            Career Profile
+                        </strong>
+
+                        <span id="builderStepCount">
+                            Step 1 of 7
+                        </span>
+
+                    </div>
+
+                    <div class="builder-progress-track">
+
+                        <div
+                            class="builder-progress-fill"
+                            id="builderProgressBar"
+                        ></div>
+
+                    </div>
+
+                    <div class="builder-step-dots">
+
+                        {% for step in range(1, 8) %}
+
+                        <span
+                            class="builder-step-dot{% if step == 1 %} active{% endif %}"
+                            data-step-dot="{{ step }}"
+                        >
+                            {{ step }}
+                        </span>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- STEP 1: CAREER PROFILE -->
+
+                <section
+                    class="builder-section active"
+                    data-builder-step="1"
+                >
+
+                    <div class="builder-section-heading">
+
+                        <span class="builder-section-icon">
+                            <svg class="icon">
+                                <use href="#i-target"/>
+                            </svg>
+                        </span>
+
+                        <div>
+                            <h3>Career Profile</h3>
+
+                            <p>
+                                Tell us about your career direction.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="grid grid-2">
+
+                        <div class="field">
+
+                            <label for="career_type">Career level</label>
+
+                            <select class="input" id="career_type">
+
+                                <option value="">Select career level</option>
+                                <option value="Fresher">Fresher</option>
+                                <option value="Experienced">Experienced</option>
+                                <option value="Student">Student</option>
+                                <option value="Career Change">Career Change</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="industry">Industry</label>
+
+                            <input
+                                class="input"
+                                id="industry"
+                                placeholder="e.g. Information Technology"
+                            >
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="target_job">Target job title</label>
+
+                            <input
+                                class="input"
+                                id="target_job"
+                                placeholder="e.g. Python Developer"
+                            >
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="years_experience">Years of experience</label>
+
+                            <input
+                                class="input"
+                                id="years_experience"
+                                type="number"
+                                min="0"
+                                max="60"
+                                placeholder="e.g. 0"
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="resume_language">Resume language</label>
+
+                        <select class="input" id="resume_language">
+
+                            <option value="English">English</option>
+                            <option value="Tamil">Tamil</option>
+                            <option value="Hindi">Hindi</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="resume_format">Resume format</label>
+
+                        <select class="input" id="resume_format">
+
+                            <option value="Professional">Professional</option>
+                            <option value="Modern">Modern</option>
+                            <option value="Minimal">Minimal</option>
+                            <option value="Academic">Academic</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="career_goal">Career objective or goal</label>
+
+                        <textarea
+                            class="textarea"
+                            id="career_goal"
+                            placeholder="Describe your career goals..."
+                        ></textarea>
+
+                    </div>
+
+                </section>
+
+
+                <!-- STEP 2: PERSONAL DETAILS -->
+
+                <section
+                    class="builder-section"
+                    data-builder-step="2"
+                >
+
+                    <div class="builder-section-heading">
+
+                        <span class="builder-section-icon">
+                            <svg class="icon">
+                                <use href="#i-user"/>
+                            </svg>
+                        </span>
+
+                        <div>
+                            <h3>Personal Details</h3>
+
+                            <p>
+                                Add your professional contact information.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="grid grid-2">
+
+                        <div class="field">
+
+                            <label for="full_name">Full name</label>
+
+                            <input
+                                class="input"
+                                id="full_name"
+                                placeholder="Enter your full name"
+                            >
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="role">Target role</label>
+
+                            <input
+                                class="input"
+                                id="role"
+                                placeholder="e.g. Python Developer"
+                            >
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="email">Email address</label>
+
+                            <input
+                                class="input"
+                                id="email"
+                                type="email"
+                                placeholder="yourname@example.com"
+                            >
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="phone">Phone number</label>
+
+                            <input
+                                class="input"
+                                id="phone"
+                                type="tel"
+                                placeholder="Enter your phone number"
+                            >
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="location">Location</label>
+
+                            <input
+                                class="input"
+                                id="location"
+                                placeholder="City, State, Country"
+                            >
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="links">LinkedIn / GitHub / Portfolio</label>
+
+                            <input
+                                class="input"
+                                id="links"
+                                placeholder="Professional profile link"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- STEP 3: JOB TARGETING -->
+
+                <section
+                    class="builder-section"
+                    data-builder-step="3"
+                >
+
+                    <div class="builder-section-heading">
+
+                        <span class="builder-section-icon">
+                            <svg class="icon">
+                                <use href="#i-briefcase"/>
+                            </svg>
+                        </span>
+
+                        <div>
+                            <h3>Job Targeting</h3>
+
+                            <p>
+                                Tailor your resume to a company or vacancy.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="target_company">Target company</label>
+
+                        <input
+                            class="input"
+                            id="target_company"
+                            placeholder="Enter company name"
+                        >
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="job_description">Job description</label>
+
+                        <textarea
+                            class="textarea"
+                            id="job_description"
+                            placeholder="Paste the job description here..."
+                        ></textarea>
+
+                        <div class="builder-help">
+                            Your job description helps create relevant questions for your resume.
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- STEP 4: JOB-SPECIFIC QUESTIONS -->
+
+                <section
+                    class="builder-section"
+                    data-builder-step="4"
+                >
+
+                    <div class="builder-section-heading">
+
+                        <span class="builder-section-icon">
+                            <svg class="icon">
+                                <use href="#i-file-text"/>
+                            </svg>
+                        </span>
+
+                        <div>
+                            <h3>Job-Specific Questions</h3>
+
+                            <p>
+                                Answer questions related to your target job.
+                                You decide which answers appear in your resume.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- JOB-SPECIFIC QUESTIONS CONTAINER -->
+
+                    <div class="gemini-fields-card" id="geminiFieldsCard">
+
+                        <div class="gemini-fields-header">
+
+                            <div class="gemini-fields-icon">
+                                <svg class="icon">
+                                    <use href="#i-file-text"/>
+                                </svg>
+                            </div>
+
+                            <div>
+                                <h3>Questions About Your Skills</h3>
+
+                                <p>
+                                    Provide your answers and choose which information
+                                    you want to include in your resume.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="gemini-fields-status"
+                            id="geminiFieldsStatus"
+                            role="status"
+                            aria-live="polite"
+                        >
+                            Your job-specific questions will appear here.
+                        </div>
+
+                        <div
+                            id="geminiDynamicFields"
+                            data-dynamic-fields
+                        >
+
+                            <div class="gemini-fields-empty">
+                                Questions will appear here after your target job
+                                details are analyzed.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PROFESSIONAL SUMMARY -->
+
+                    <div class="builder-section-heading">
+
+                        <span class="builder-section-icon">
+                            <svg class="icon">
+                                <use href="#i-file-text"/>
+                            </svg>
+                        </span>
+
+                        <div>
+                            <h3>Professional Summary</h3>
+
+                            <p>
+                                Introduce your professional background and strengths.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="field">
+
+                        <div class="row row-between">
+
+                            <label for="summary">
+                                Professional summary
+                            </label>
+
+                            <button
+                                type="button"
+                                class="btn btn-ghost btn-sm builder-ai-button"
+                                id="aiSummaryBtn"
+                            >
+                                <svg class="icon">
+                                    <use href="#i-sparkles"/>
+                                </svg>
+
+                                Write with AI
+                            </button>
+
+                        </div>
+
+                        <textarea
+                            class="textarea"
+                            id="summary"
+                            placeholder="Describe your professional background, experience and strengths..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="skills">Professional skills</label>
+
+                        <input
+                            class="input"
+                            id="skills"
+                            placeholder="Python, Flask, SQL, Communication..."
+                        >
+
+                        <div class="builder-help">
+                            Include skills you genuinely possess.
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- STEP 5: EXPERIENCE AND PROJECTS -->
+
+                <section
+                    class="builder-section"
+                    data-builder-step="5"
+                >
+
+                    <div class="builder-section-heading">
+
+                        <span class="builder-section-icon">
+                            <svg class="icon">
+                                <use href="#i-briefcase"/>
+                            </svg>
+                        </span>
+
+                        <div>
+                            <h3>Work Experience</h3>
+
+                            <p>
+                                Add employment history and achievements.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div id="expList" class="builder-list"></div>
+
+                    <button
+                        type="button"
+                        class="btn btn-ghost btn-sm builder-add-button"
+                        id="addExp"
+                    >
+                        <svg class="icon">
+                            <use href="#i-plus"/>
+                        </svg>
+                        Add experience
+                    </button>
+
+                    <div class="builder-help">
+                        Freshers can include internships, volunteering or practical experience.
+                    </div>
+
+
+                    <div class="builder-section-heading" style="margin-top:28px;">
+
+                        <span class="builder-section-icon">
+                            <svg class="icon">
+                                <use href="#i-folder"/>
+                            </svg>
+                        </span>
+
+                        <div>
+                            <h3>Projects</h3>
+
+                            <p>
+                                Showcase academic, personal or professional projects.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div id="projectList" class="builder-list"></div>
+
+                    <button
+                        type="button"
+                        class="btn btn-ghost btn-sm builder-add-button"
+                        id="addProject"
+                    >
+                        <svg class="icon">
+                            <use href="#i-plus"/>
+                        </svg>
+                        Add project
+                    </button>
+
+                </section>
+
+
+                <!-- STEP 6: EDUCATION AND CERTIFICATIONS -->
+
+                <section
+                    class="builder-section"
+                    data-builder-step="6"
+                >
+
+                    <div class="builder-section-heading">
+
+                        <span class="builder-section-icon">
+                            <svg class="icon">
+                                <use href="#i-graduation-cap"/>
+                            </svg>
+                        </span>
+
+                        <div>
+                            <h3>Education</h3>
+
+                            <p>
+                                Add your academic qualifications.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div id="eduList" class="builder-list"></div>
+
+                    <button
+                        type="button"
+                        class="btn btn-ghost btn-sm builder-add-button"
+                        id="addEdu"
+                    >
+                        <svg class="icon">
+                            <use href="#i-plus"/>
+                        </svg>
+                        Add education
+                    </button>
+
+
+                    <div class="builder-section-heading" style="margin-top:28px;">
+
+                        <span class="builder-section-icon">
+                            <svg class="icon">
+                                <use href="#i-award"/>
+                            </svg>
+                        </span>
+
+                        <div>
+                            <h3>Certifications</h3>
+
+                            <p>
+                                Add professional certificates and courses.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div id="certList" class="builder-list"></div>
+
+                    <button
+                        type="button"
+                        class="btn btn-ghost btn-sm builder-add-button"
+                        id="addCert"
+                    >
+                        <svg class="icon">
+                            <use href="#i-plus"/>
+                        </svg>
+                        Add certification
+                    </button>
+
+                </section>
+
+
+                <!-- STEP 7: ACHIEVEMENTS AND LANGUAGES -->
+
+                <section
+                    class="builder-section"
+                    data-builder-step="7"
+                >
+
+                    <div class="builder-section-heading">
+
+                        <span class="builder-section-icon">
+                            <svg class="icon">
+                                <use href="#i-award"/>
+                            </svg>
+                        </span>
+
+                        <div>
+                            <h3>Achievements</h3>
+
+                            <p>
+                                Highlight awards and accomplishments.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div id="achievementList" class="builder-list"></div>
+
+                    <button
+                        type="button"
+                        class="btn btn-ghost btn-sm builder-add-button"
+                        id="addAchievement"
+                    >
+                        <svg class="icon">
+                            <use href="#i-plus"/>
+                        </svg>
+                        Add achievement
+                    </button>
+
+
+                    <div class="builder-section-heading" style="margin-top:28px;">
+
+                        <span class="builder-section-icon">
+                            <svg class="icon">
+                                <use href="#i-globe"/>
+                            </svg>
+                        </span>
+
+                        <div>
+                            <h3>Languages</h3>
+
+                            <p>
+                                Add languages you can communicate in.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div id="languageList" class="builder-list"></div>
+
+                    <button
+                        type="button"
+                        class="btn btn-ghost btn-sm builder-add-button"
+                        id="addLanguage"
+                    >
+                        <svg class="icon">
+                            <use href="#i-plus"/>
+                        </svg>
+                        Add language
+                    </button>
+
+                </section>
+
+
+                <!-- STEP NAVIGATION -->
+
+                <div class="builder-navigation">
+
+                    <button
+                        type="button"
+                        class="btn btn-ghost"
+                        id="builderBack"
+                        disabled
+                    >
+                        ← Back
+                    </button>
+
+                    <div class="builder-navigation-right">
+
+                        <button
+                            type="button"
+                            class="btn"
+                            id="builderNext"
+                        >
+                            Next →
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn"
+                            id="builderFinish"
+                            style="display:none;"
+                        >
+                            Finish
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FINAL ACTIONS -->
+
+                <div
+                    class="builder-actions"
+                    id="builderFinalActions"
+                    style="display:none;"
+                >
+
+                    <button
+                        type="button"
+                        class="btn"
+                        id="saveBtn"
+                    >
+                        Save Resume
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-ghost"
+                        id="printBtn"
+                    >
+                        Print / Save as PDF
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <!-- LIVE PREVIEW -->
+
+            <div class="builder-preview-column">
+
+                <div class="preview-heading">
+
+                    <h3>Live Resume Preview</h3>
+
+                    <span class="preview-status">
+                        <span></span>
+                        Live Preview
+                    </span>
+
+                </div>
+
+                <div
+                    class="paper"
+                    id="preview"
+                    aria-live="polite"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SAVED RESUMES -->
+
+    <div class="saved-resumes-card no-print">
+
+        <div class="saved-resumes-heading">
+
+            <h3>Your Saved Resumes</h3>
+
+            <p>
+                Access your previously created resumes.
+            </p>
+
+        </div>
+
+        <ul class="list" id="savedList">
+
+            <li class="loading-block">
+                Loading...
+            </li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script src="{{ url_for('static', filename='js/resume.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% set public_page = true %}
+{% set page_title = "Create account" %}
+
+{% block public_content %}
+<div class="auth-wrap">
+  <aside class="auth-side">
+    <a class="brand" href="{{ url_for('main.index') }}">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="" width="38" height="38">
+      <span class="brand-text"><strong>ResumeIQ</strong><small>Build &bull; Analyze &bull; Grow</small></span>
+    </a>
+    <div>
+      <h2>Your next role starts with a sharper resume.</h2>
+      <p>Create an account to build, score and improve your resume in minutes.</p>
+    </div>
+    <small>&copy; ResumeIQ</small>
+  </aside>
+  <main class="auth-main">
+    <div class="auth-card">
+      <h1>Create your account</h1>
+      <p class="muted">It takes less than a minute.</p>
+      <form id="signupForm" novalidate>
+        <div class="form-error" id="formError" role="alert"></div>
+        <div class="field"><label for="full_name">Full name</label><input class="input" id="full_name" name="full_name" autocomplete="name" required></div>
+        <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="password">Password</label><input class="input" id="password" name="password" type="password" autocomplete="new-password" minlength="8" required><p class="hint">At least 8 characters.</p></div>
+        <div class="field"><label for="confirm">Confirm password</label><input class="input" id="confirm" name="confirm" type="password" autocomplete="new-password" required></div>
+        <button class="btn btn-block" type="submit">Create account</button>
+      </form>
+      <p class="auth-alt">Already have an account? <a href="{{ url_for('auth.login_page') }}">Log in</a></p>
+    </div>
+  </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}<script src="{{ url_for('static', filename='js/auth.js') }}"></script>{% endblock %}

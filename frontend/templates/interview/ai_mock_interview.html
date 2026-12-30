@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-head">
+  <h2>AI Mock Interview</h2>
+  <p>Answer five questions and get feedback after each one.{% if not ai_ready %} AI is not configured on this server, so feedback uses a basic rule-based check.{% endif %}</p>
+</div>
+<div class="card form-narrow" id="mockSetup">
+  <div class="field"><label for="mockRole">Role</label>
+    <select class="select" id="mockRole"><option value="">General</option>{% for r in roles %}<option>{{ r }}</option>{% endfor %}</select></div>
+  <button class="btn" id="startMock" type="button">Start interview</button>
+</div>
+<div id="mockStage"></div>
+{% endblock %}
+
+{% block extra_js %}<script src="{{ url_for('static', filename='js/interview.js') }}"></script>{% endblock %}

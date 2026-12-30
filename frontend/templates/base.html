@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>
+        {% block title %}
+            {{ page_title|default('ResumeIQ') }} | ResumeIQ
+        {% endblock %}
+    </title>
+
+    <meta name="description" content="ResumeIQ: Build resumes, analyze career opportunities and grow your career with AI.">
+
+    <meta name="theme-color" content="#1F2A44">
+
+    <link rel="manifest" href="{{ url_for('manifest') }}">
+
+    <link rel="icon" href="{{ url_for('static', filename='images/logo1.webp') }}" type="image/png">
+
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Main Stylesheets -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% if public_page|default(false) %}
+
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+
+    {% else %}
+
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/modules.css') }}">
+
+        <!-- Floating AI Assistant -->
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
+
+    {% endif %}
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+
+    <!-- Target Resume Popup Styles -->
+    {% if not public_page|default(false) %}
+    <style>
+        #targetResumeModal {
+            width: min(540px, calc(100% - 32px));
+            max-height: 90vh;
+            padding: 0;
+            border: none;
+            border-radius: 22px;
+            background: #ffffff;
+            color: #1F2A44;
+            box-shadow: 0 25px 80px rgba(15, 23, 42, 0.25);
+            overflow: auto;
+        }
+
+        #targetResumeModal::backdrop {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(7px);
+        }
+
+        .target-resume-container {
+            padding: 30px;
+        }
+
+        .target-resume-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .target-resume-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .target-resume-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 15px;
+            background: #E8F0FE;
+            color: #1F2A44;
+            font-size: 23px;
+        }
+
+        .target-resume-heading h2 {
+            margin: 0 0 5px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .target-resume-heading p {
+            margin: 0;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .target-resume-close {
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 10px;
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .target-resume-close:hover {
+            background: #e2e8f0;
+        }
+
+        .target-resume-form {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+        }
+
+        .target-resume-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .target-resume-field label {
+            color: #334155;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .target-resume-field input,
+        .target-resume-field textarea,
+        .target-resume-field select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 14px;
+            border: 1px solid #dbe3ed;
+            border-radius: 11px;
+            outline: none;
+            background: #ffffff;
+            color: #1F2A44;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .target-resume-field textarea {
+            min-height: 115px;
+            resize: vertical;
+        }
+
+        .target-resume-field input:focus,
+        .target-resume-field textarea:focus,
+        .target-resume-field select:focus {
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+        }
+
+        .target-resume-submit {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 5px;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 12px;
+            background: #1F2A44;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .target-resume-submit:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .target-resume-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        @media (max-width: 480px) {
+            .target-resume-container {
+                padding: 22px;
+            }
+
+            .target-resume-heading h2 {
+                font-size: 18px;
+            }
+        }
+    </style>
+    {% endif %}
+
+    {% block head %}{% endblock %}
+
+</head>
+
+<body
+    data-login-url="{{ url_for('auth.login_page') }}"
+    data-home-url="{{ url_for('main.index') }}"
+>
+
+    {% include "partials/icons.html" %}
+
+    {% if public_page|default(false) %}
+
+        <!-- Public Pages -->
+        {% block public_content %}{% endblock %}
+
+    {% else %}
+
+        <!-- Application Layout -->
+        <div class="app" id="app">
+
+            {% include "partials/sidebar.html" %}
+
+            <div class="nav-overlay" data-nav-close></div>
+
+            <div class="main">
+
+                {% include "partials/topbar.html" %}
+
+                <main class="content" id="content">
+
+                    <div class="toast-area" id="toastArea" aria-live="polite"></div>
+
+                    {% block content %}{% endblock %}
+
+                </main>
+
+            </div>
+
+        </div>
+
+        <!-- Target Your Resume Popup -->
+        <dialog
+            id="targetResumeModal"
+            aria-labelledby="targetResumeTitle"
+        >
+
+            <div class="target-resume-container">
+
+                <header class="target-resume-header">
+
+                    <div class="target-resume-heading">
+
+                        <div class="target-resume-icon">
+                            ✦
+                        </div>
+
+                        <div>
+                            <h2 id="targetResumeTitle">Target Your Resume</h2>
+
+                            <p>
+                                Tell us about your target job. Gemini AI will
+                                prepare a relevant resume form for you.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="target-resume-close"
+                        id="closeTargetResumeModal"
+                        aria-label="Close popup"
+                    >
+                        &times;
+                    </button>
+
+                </header>
+
+                <form id="targetResumeForm" class="target-resume-form">
+
+                    <div class="target-resume-field">
+
+                        <label for="targetResumeJobTitle">
+                            Job Title *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="targetResumeJobTitle"
+                            name="job_title"
+                            placeholder="Example: Python Developer"
+                            required
+                            maxlength="150"
+                        >
+
+                    </div>
+
+                    <div class="target-resume-field">
+
+                        <label for="targetResumeCompany">
+                            Company Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="targetResumeCompany"
+                            name="company_name"
+                            placeholder="Example: Google"
+                            maxlength="150"
+                        >
+
+                    </div>
+
+                    <div class="target-resume-field">
+
+                        <label for="targetResumeDescription">
+                            Job Description *
+                        </label>
+
+                        <textarea
+                            id="targetResumeDescription"
+                            name="job_description"
+                            placeholder="Paste the job description here..."
+                            required
+                            maxlength="10000"
+                        ></textarea>
+
+                    </div>
+
+                    <div class="target-resume-field">
+
+                        <label for="targetResumeLanguage">
+                            Resume Language *
+                        </label>
+
+                        <select
+                            id="targetResumeLanguage"
+                            name="resume_language"
+                            required
+                        >
+
+                            <option value="English" selected>English</option>
+
+                            <option value="Tamil">Tamil</option>
+
+                        </select>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="target-resume-submit"
+                        id="createTargetResumeBtn"
+                    >
+                        <span>Create Resume</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                </form>
+
+            </div>
+
+        </dialog>
+
+        <!-- Floating AI Assistant Button -->
+        <button
+            type="button"
+            class="ai-floating-button"
+            id="aiFloatingButton"
+            aria-label="Open ResumeIQ AI Assistant"
+            title="Ask ResumeIQ AI"
+        >
+            <span class="ai-floating-icon">✦</span>
+            <span class="ai-floating-label">Ask AI</span>
+        </button>
+
+        <!-- AI Chatbot Overlay -->
+        <div
+            class="ai-chat-overlay"
+            id="aiChatOverlay"
+            aria-hidden="true"
+        >
+
+            <section
+                class="ai-chat-window"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="aiChatTitle"
+            >
+
+                <!-- Chat Header -->
+                <header class="ai-chat-header">
+
+                    <div class="ai-chat-brand">
+
+                        <div class="ai-chat-logo">
+                            ✦
+                        </div>
+
+                        <div>
+                            <h2 id="aiChatTitle">ResumeIQ AI</h2>
+
+                            <span class="ai-chat-status">
+                                Your personal career assistant
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="ai-chat-close"
+                        id="aiChatClose"
+                        aria-label="Close chatbot"
+                    >
+                        &times;
+                    </button>
+
+                </header>
+
+                <!-- Chat Messages -->
+                <div
+                    class="ai-chat-messages"
+                    id="aiChatMessages"
+                    aria-live="polite"
+                >
+
+                    <div class="ai-welcome-message">
+
+                        <div class="ai-welcome-icon">
+                            ✦
+                        </div>
+
+                        <h3>Hello! Welcome to ResumeIQ.</h3>
+
+                        <p>
+                            I'm your AI career assistant. Ask me about resumes,
+                            job opportunities, skills or interview preparation.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Suggested Questions -->
+                <div class="ai-chat-suggestions">
+
+                    <button
+                        type="button"
+                        data-ai-prompt="How can I improve my resume?"
+                    >
+                        Improve my resume
+                    </button>
+
+                    <button
+                        type="button"
+                        data-ai-prompt="How can I prepare for an interview?"
+                    >
+                        Interview tips
+                    </button>
+
+                    <button
+                        type="button"
+                        data-ai-prompt="How can I find suitable jobs?"
+                    >
+                        Find suitable jobs
+                    </button>
+
+                </div>
+
+                <!-- Chat Input -->
+                <form class="ai-chat-form" id="aiChatForm">
+
+                    <input
+                        type="text"
+                        id="aiChatInput"
+                        placeholder="Ask anything about your career..."
+                        autocomplete="off"
+                        aria-label="Ask ResumeIQ AI"
+                        required
+                    >
+
+                    <button
+                        type="submit"
+                        id="aiChatSend"
+                        aria-label="Send message"
+                    >
+                        Send
+                    </button>
+
+                </form>
+
+                <div class="ai-chat-footer">
+                    Powered by ResumeIQ AI
+                </div>
+
+            </section>
+
+        </div>
+
+    {% endif %}
+
+    <!-- Shared JavaScript -->
+    <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+    {% if not public_page|default(false) %}
+
+        <script src="{{ url_for('static', filename='js/sidebar.js') }}"></script>
+
+        <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+
+    {% endif %}
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+
+</html>

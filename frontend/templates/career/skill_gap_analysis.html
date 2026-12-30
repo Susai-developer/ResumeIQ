@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-head">
+  <h2>Skill Gap Analysis</h2>
+  <p>Compare your skills with the core skills expected for a role.</p>
+</div>
+<form class="card" id="skillForm" style="margin-bottom:18px">
+  <div class="grid grid-2">
+    <div class="field"><label for="role">Target role</label>
+      <select class="select" id="role" name="role" required><option value="">Choose a role</option>{% for r in roles %}<option>{{ r }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="skills">Your skills (comma separated)</label><input class="input" id="skills" name="skills" placeholder="Python, SQL, Git"></div>
+  </div>
+  <button class="btn" type="submit">Analyze gaps</button>
+</form>
+<div id="skillResults"></div>
+{% endblock %}
+
+{% block extra_js %}<script src="{{ url_for('static', filename='js/skills.js') }}"></script>{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-head">
+  <h2>Learning Roadmap</h2>
+  <p>A phased plan to close your skill gaps for a target role.</p>
+</div>
+<form class="card" id="roadmapForm" style="margin-bottom:18px">
+  <div class="grid grid-2">
+    <div class="field"><label for="role">Target role</label>
+      <select class="select" id="role" name="role" required><option value="">Choose a role</option>{% for r in roles %}<option>{{ r }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="skills">Skills you already have</label><input class="input" id="skills" name="skills" placeholder="Python, SQL"></div>
+  </div>
+  <button class="btn" type="submit">Build roadmap</button>
+</form>
+<div id="roadmapResults"></div>
+{% endblock %}
+
+{% block extra_js %}<script src="{{ url_for('static', filename='js/roadmap.js') }}"></script>{% endblock %}

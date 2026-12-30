@@ -1,0 +1,445 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.dashboard-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+    animation: dashboardEnter 0.65s ease both;
+}
+
+.dashboard-page * {
+    box-sizing: border-box;
+}
+
+.dashboard-page .greeting {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+    animation: slideUp 0.6s ease both;
+}
+
+.dashboard-page .greeting h2 {
+    margin: 0 0 7px;
+    font-size: clamp(23px, 3vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.dashboard-page .greeting p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.dashboard-page .welcome-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 10px;
+    padding: 6px 11px;
+    border-radius: 30px;
+    background: var(--sky);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.dashboard-page .welcome-label span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--amber);
+}
+
+.dashboard-page .dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.dashboard-page #dashStats {
+    min-width: 0;
+}
+
+.dashboard-page #dashStats > * {
+    min-width: 0;
+    animation: slideUp 0.6s ease both;
+}
+
+.dashboard-page #dashStats > *:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+.dashboard-page #dashStats > *:nth-child(3) {
+    animation-delay: 0.16s;
+}
+
+.dashboard-page #dashStats > *:nth-child(4) {
+    animation-delay: 0.24s;
+}
+
+.dashboard-page .dashboard-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.dashboard-page .dashboard-card {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    animation: slideUp 0.7s ease both;
+}
+
+.dashboard-page .dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.dashboard-page .card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.dashboard-page .card-heading h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.dashboard-page .card-description {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.dashboard-page .section-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: var(--sky);
+    color: var(--navy);
+}
+
+.dashboard-page .section-icon .icon {
+    width: 18px;
+    height: 18px;
+}
+
+.dashboard-page .recent-card {
+    min-height: 240px;
+}
+
+.dashboard-page #recentResumes {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dashboard-page #recentResumes li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.dashboard-page #recentResumes li:last-child {
+    border-bottom: 0;
+}
+
+.dashboard-page #statusBars {
+    min-height: 150px;
+}
+
+.dashboard-page .quick-actions-card {
+    margin-top: 20px;
+    animation-delay: 0.15s;
+}
+
+.dashboard-page .quick-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.dashboard-page .quick {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: 75px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--white);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.dashboard-page .quick:hover {
+    transform: translateY(-4px);
+    border-color: var(--amber);
+    background: var(--sky);
+}
+
+.dashboard-page .quick .icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    color: var(--navy);
+}
+
+.dashboard-page .dashboard-bottom {
+    margin-top: 20px;
+    padding: 22px;
+    border-radius: var(--radius);
+    background: var(--navy);
+    color: var(--white);
+    animation: slideUp 0.8s ease both;
+}
+
+.dashboard-page .dashboard-bottom h3 {
+    margin: 0 0 7px;
+    font-size: 17px;
+}
+
+.dashboard-page .dashboard-bottom p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.dashboard-page .loading-block {
+    animation: loadingPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes dashboardEnter {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes loadingPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.45;
+    }
+}
+
+@media (max-width: 1100px) {
+    .dashboard-page .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-page .quick-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .dashboard-page .dashboard-section {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dashboard-page .dashboard-card {
+        padding: 17px;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-page .dashboard-stats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dashboard-page .quick-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dashboard-page .greeting {
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-page *,
+    .dashboard-page *::before,
+    .dashboard-page *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+
+<div class="dashboard-page">
+
+    <div class="greeting">
+        <div>
+            <div class="welcome-label">
+                <span></span>
+                YOUR CAREER WORKSPACE
+            </div>
+
+            <h2>
+                Hello, {{ current_user_name.split(' ')[0] if current_user_name else 'there' }}!
+            </h2>
+
+            <p class="muted">
+                Here is where your career development and job search stand.
+            </p>
+        </div>
+    </div>
+
+    <!-- DASHBOARD STATISTICS -->
+    <div class="grid grid-4" id="dashStats">
+        <div class="card loading-block">Loading...</div>
+    </div>
+
+    <!-- RECENT RESUMES AND APPLICATION PIPELINE -->
+    <div class="dashboard-section">
+
+        <div class="dashboard-card recent-card">
+            <div class="card-heading">
+                <div>
+                    <h3>Recent resumes</h3>
+                    <p class="card-description">
+                        Your recently created and analyzed resumes
+                    </p>
+                </div>
+
+                <span class="section-icon">
+                    <svg class="icon">
+                        <use href="#i-file-text"/>
+                    </svg>
+                </span>
+            </div>
+
+            <ul class="list" id="recentResumes">
+                <li class="loading-block">Loading...</li>
+            </ul>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="card-heading">
+                <div>
+                    <h3>Application pipeline</h3>
+                    <p class="card-description">
+                        Track your job application progress
+                    </p>
+                </div>
+
+                <span class="section-icon">
+                    <svg class="icon">
+                        <use href="#i-target"/>
+                    </svg>
+                </span>
+            </div>
+
+            <div class="status-bars" id="statusBars">
+                Loading...
+            </div>
+        </div>
+
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="dashboard-card quick-actions-card">
+
+        <div class="card-heading">
+            <div>
+                <h3>Quick actions</h3>
+                <p class="card-description">
+                    Continue building your career with these tools
+                </p>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+
+            <a class="quick" href="{{ url_for('resume.builder_page') }}">
+                <svg class="icon">
+                    <use href="#i-file-text"/>
+                </svg>
+                <span>Build a resume</span>
+            </a>
+
+            <a class="quick" href="{{ url_for('resume.analyzer_page') }}">
+                <svg class="icon">
+                    <use href="#i-scan"/>
+                </svg>
+                <span>Analyze a resume</span>
+            </a>
+
+            <a class="quick" href="{{ url_for('skills.gap_page') }}">
+                <svg class="icon">
+                    <use href="#i-target"/>
+                </svg>
+                <span>Check skill gaps</span>
+            </a>
+
+            <a class="quick" href="{{ url_for('interview.mock_page') }}">
+                <svg class="icon">
+                    <use href="#i-mic"/>
+                </svg>
+                <span>Practice an interview</span>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- CAREER MESSAGE -->
+    <div class="dashboard-bottom">
+        <h3>Your next career step starts here.</h3>
+        <p>
+            Build a professional resume, understand your strengths,
+            discover suitable opportunities and prepare confidently
+            for your next career move.
+        </p>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

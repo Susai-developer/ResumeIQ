@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-head">
+    <h2>Job Recommendations</h2>
+    <p>Discover real job opportunities based on your skills and target role.</p>
+</div>
+
+<form class="card" id="jobForm" style="margin-bottom:18px">
+
+    <div class="grid grid-2">
+
+        <div class="field">
+            <label for="role">Target Role</label>
+            <input
+                type="text"
+                class="input"
+                id="role"
+                name="role"
+            >
+        </div>
+
+        <div class="field">
+            <label for="skills">Your Skills (comma separated)</label>
+            <input
+                type="text"
+                class="input"
+                id="skills"
+                name="skills"
+                placeholder="Python, SQL, Git"
+            >
+        </div>
+
+    </div>
+
+    <button class="btn" type="submit">Find Jobs</button>
+
+</form>
+
+<div id="jobResults"></div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script src="{{ url_for('static', filename='js/jobs.js') }}"></script>
+
+{% endblock %}
